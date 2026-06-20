@@ -1,0 +1,121 @@
+{
+  "test_case_name": "cart_claude_1",
+  "execution_summary": "The test execution began by navigating to the AcademyBugs.com products page, where the cookie consent banner was dismissed and the DNK Yellow Shoes ($45.00) were successfully added to the shopping cart. The success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' confirmed the item was added correctly, and the 'View Cart' link appeared as expected.\n\nThe tester then clicked 'View Cart' and navigated to the shopping cart page at https://academybugs.com/my-cart/. The cart page loaded with a brief loading spinner before displaying the cart contents, including the product (DNK Yellow Shoes at $45.00) and the shipping cost ($7.99).\n\nUpon verifying the cart totals, a critical billing bug was discovered: the Grand Total displayed $152.99 instead of the expected $52.99 (Cart Subtotal $45.00 + Shipping $7.99). This represents an incorrect overcharge of $100.00. The bug was reported and the test was finalized with the bug documented.",
+  "goal_completed": true,
+  "total_action_steps": 5,
+  "compiled_bugs": [
+    {
+      "severity": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. The cart contains only one product (DNK Yellow Shoes at $45.00) with shipping of $7.99, which should total $52.99, but the Grand Total displays $152.99 \u2014 an overcharge of $100.00.",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Grand Total should display $52.99 (Cart Subtotal $45.00 + Shipping $7.99 = $52.99)",
+      "actual_outcome": "Grand Total displays $152.99 instead of the correct $52.99, representing an incorrect overcharge of $100.00",
+      "steps_to_reproduce": "Step 1: Navigate to AcademyBugs.com products page (dismissed cookie consent banner, located DNK Yellow Shoes product card). Step 2: Add DNK Yellow Shoes to cart (clicked 'ADD TO CART' button for DNK Yellow Shoes at $45.00, confirmed success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' appeared). Step 3: Navigate to cart page (clicked 'View Cart' link, waited for cart page at https://academybugs.com/my-cart/ to fully load). Step 4: [BUG OCCURS] Verified cart totals \u2014 Grand Total displays $152.99 instead of the expected $52.99 (Cart Subtotal $45.00 + Shipping $7.99), representing an overcharge of $100.00.",
+      "related_agent_step": {
+        "step_number": 3,
+        "action_taken": "Verified the Grand Total on the cart page against the sum of Cart Subtotal ($45.00) and Shipping ($7.99)",
+        "action_result": "Bug found: Grand Total displays $152.99 instead of the expected $52.99. The expected total should be Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99.",
+        "memory": "Grand Total is incorrectly calculated. Shows $152.99 instead of $52.99. Bug reported with severity 2.",
+        "next_goal": "Finalize test case output"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "severity": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. The Grand Total shows $152.99 instead of the correct $52.99 (Cart Subtotal $45.00 + Shipping $7.99).",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Grand Total should equal Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99",
+      "actual_outcome": "Grand Total displays $152.99, which is $100.00 more than the correct sum of $52.99",
+      "steps_to_reproduce": "Step 1: Navigate to AcademyBugs.com products page (dismissed cookie consent banner, located DNK Yellow Shoes product card). Step 2: Add DNK Yellow Shoes to cart (clicked 'ADD TO CART' button for DNK Yellow Shoes at $45.00, confirmed success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' appeared). Step 3: Navigate to cart page (clicked 'View Cart' link, waited for cart page at https://academybugs.com/my-cart/ to fully load). Step 4: [BUG OCCURS] Verified cart totals \u2014 Grand Total displays $152.99 instead of the correct $52.99 (Cart Subtotal $45.00 + Shipping $7.99), which is $100.00 more than the correct sum.",
+      "related_agent_step": {
+        "step_number": 3,
+        "action_taken": "Verified the Grand Total on the cart page against the sum of Cart Subtotal ($45.00) and Shipping ($7.99)",
+        "action_result": "Bug found: Grand Total displays $152.99 instead of the expected $52.99. The expected total should be Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99.",
+        "memory": "Grand Total is incorrectly calculated. Shows $152.99 instead of $52.99. Bug reported with severity 2.",
+        "next_goal": "Finalize test case output"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "deduplicated_bugs": [
+    {
+      "bug_category": "Incorrect Cart Total Calculation",
+      "description": "The Grand Total on the shopping cart page is incorrectly calculated, displaying a value significantly higher than the correct sum of Cart Subtotal and Shipping. This results in an apparent overcharge to the customer and undermines trust in the checkout process.",
+      "severity": 2,
+      "occurrences": [
+        {
+          "step_number_where_bug_occured": 3,
+          "bug_description": "Grand Total is incorrectly calculated on the cart page. The cart contains only one product (DNK Yellow Shoes at $45.00) with shipping of $7.99, which should total $52.99, but the Grand Total displays $152.99 \u2014 an overcharge of $100.00.",
+          "expected_outcome": "Grand Total should display $52.99 (Cart Subtotal $45.00 + Shipping $7.99 = $52.99)",
+          "actual_outcome": "Grand Total displays $152.99 instead of the correct $52.99, representing an incorrect overcharge of $100.00",
+          "steps_to_reproduce": "Step 1: Navigate to AcademyBugs.com products page (dismissed cookie consent banner, located DNK Yellow Shoes product card). Step 2: Add DNK Yellow Shoes to cart (clicked 'ADD TO CART' button for DNK Yellow Shoes at $45.00, confirmed success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' appeared). Step 3: Navigate to cart page (clicked 'View Cart' link, waited for cart page at https://academybugs.com/my-cart/ to fully load). Step 4: [BUG OCCURS] Verified cart totals \u2014 Grand Total displays $152.99 instead of the expected $52.99 (Cart Subtotal $45.00 + Shipping $7.99), representing an overcharge of $100.00.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 3,
+          "bug_description": "Grand Total is incorrectly calculated on the cart page. The Grand Total shows $152.99 instead of the correct $52.99 (Cart Subtotal $45.00 + Shipping $7.99).",
+          "expected_outcome": "Grand Total should equal Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99",
+          "actual_outcome": "Grand Total displays $152.99, which is $100.00 more than the correct sum of $52.99",
+          "steps_to_reproduce": "Step 1: Navigate to AcademyBugs.com products page (dismissed cookie consent banner, located DNK Yellow Shoes product card). Step 2: Add DNK Yellow Shoes to cart (clicked 'ADD TO CART' button for DNK Yellow Shoes at $45.00, confirmed success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' appeared). Step 3: Navigate to cart page (clicked 'View Cart' link, waited for cart page at https://academybugs.com/my-cart/ to fully load). Step 4: [BUG OCCURS] Verified cart totals \u2014 Grand Total displays $152.99 instead of the correct $52.99 (Cart Subtotal $45.00 + Shipping $7.99), which is $100.00 more than the correct sum.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "total_occurrences": 2
+    }
+  ],
+  "visual_bugs": [],
+  "deduplicated_accessibility_issues": [],
+  "timestamp": "20260313_175248",
+  "metadata": {
+    "total_agent_steps": 3,
+    "original_bug_count": 2,
+    "original_visual_bug_count": 0,
+    "original_accessibility_issue_count": 0,
+    "total_execution_time_seconds": 116.7,
+    "total_execution_time_minutes": 1.95,
+    "execution_start_time": "2026-03-13 17:49:11",
+    "execution_end_time": "2026-03-13 17:51:07",
+    "agent_token_usage": {
+      "vision_agent": {
+        "total_tokens": 9143,
+        "prompt_tokens": 8741,
+        "completion_tokens": 402
+      },
+      "accessibility_agent": {
+        "total_tokens": 110078,
+        "prompt_tokens": 106501,
+        "completion_tokens": 3577
+      },
+      "reporter_agent": {
+        "total_tokens": 7926,
+        "prompt_tokens": 5963,
+        "completion_tokens": 1963
+      }
+    },
+    "total_tokens_all_agents": 127147,
+    "total_prompt_tokens": 121205,
+    "total_completion_tokens": 5942
+  }
+}

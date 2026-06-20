@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-13T18:03:16.949235",
+  "total_bugs": 1,
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 0,
+      "major": 0,
+      "moderate": 0,
+      "minor": 1,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Duplicate breadcrumb navigation displayed on product page. The breadcrumb 'Home / Shop / All Items' appears twice - once at the top of the page and once inside the product content area.",
+      "severity": 4,
+      "expected_outcome": "Breadcrumb navigation should appear only once on the page",
+      "actual_outcome": "Breadcrumb 'Home / Shop / All Items' is duplicated - appears at the top of the page AND again inside the product content area below the product image",
+      "screenshot_path": null
+    }
+  ]
+}

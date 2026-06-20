@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-03-13T20:05:15.311854",
+  "total_bugs": 2,
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "critical": 0,
+      "major": 1,
+      "moderate": 1,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Incorrect Grand Total calculation on cart page. Cart Subtotal is $45.00 and Shipping is $7.99, but Grand Total shows $152.99 instead of the correct $52.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should equal Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99",
+      "actual_outcome": "Grand Total displays $152.99, which is $100 more than the correct total of $52.99",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "Button text 'RETURN TO STORE' is incorrectly displayed as 'RETURN TO STOR E' with a space/line break cutting the word 'STORE' into 'STOR E'",
+      "severity": 3,
+      "expected_outcome": "Button should display 'RETURN TO STORE' as a single unbroken word",
+      "actual_outcome": "Button displays 'RETURN TO STOR E' with 'STORE' split into 'STOR' and 'E' with a space/break between them",
+      "screenshot_path": null
+    }
+  ]
+}

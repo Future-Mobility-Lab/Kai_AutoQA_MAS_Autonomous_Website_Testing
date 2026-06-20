@@ -1,0 +1,12 @@
+browser-use
+playwright
+langchain
+langchain-openai
+langchain-google-genai
+langchain-anthropic
+openai
+google-generativeai
+anthropic
+pydantic
+python-dotenv
+asyncio

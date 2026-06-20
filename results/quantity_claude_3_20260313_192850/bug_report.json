@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-03-13T19:35:06.945203",
+  "total_bugs": 2,
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "critical": 0,
+      "major": 2,
+      "moderate": 0,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. With 1 item at $45.00 and shipping of $7.99, the Grand Total should be $52.99, but it displays $152.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should display $52.99 (1 \u00d7 $45.00 + $7.99 shipping)",
+      "actual_outcome": "Grand Total displays $152.99 instead of $52.99",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "Cart totals do not update after clicking UPDATE button. After changing quantity to 2 and clicking UPDATE, the Cart Subtotal remains at $45.00 (price for 1 item) instead of recalculating to $90.00 (2 \u00d7 $45.00). The item Total column also remains at $45.00.",
+      "severity": 2,
+      "expected_outcome": "After clicking UPDATE with quantity set to 2, Cart Subtotal should update to $90.00 and item Total should show $90.00",
+      "actual_outcome": "Cart Subtotal remains at $45.00 and item Total remains at $45.00, unchanged after clicking UPDATE",
+      "screenshot_path": null
+    }
+  ]
+}

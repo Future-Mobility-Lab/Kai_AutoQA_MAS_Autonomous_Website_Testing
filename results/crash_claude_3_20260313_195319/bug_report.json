@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-03-13T19:58:50.434019",
+  "total_bugs": 3,
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "critical": 1,
+      "major": 0,
+      "moderate": 0,
+      "minor": 2,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 1,
+      "bug_description": "Color option label 'Orang' is a typo - should be 'Orange'",
+      "severity": 4,
+      "expected_outcome": "Color option should be labeled 'Orange'",
+      "actual_outcome": "Color option is labeled 'Orang' (missing letter 'e')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 1,
+      "bug_description": "Color option label 'Yelow' is a typo - should be 'Yellow'",
+      "severity": 4,
+      "expected_outcome": "Color option should be labeled 'Yellow'",
+      "actual_outcome": "Color option is labeled 'Yelow' (missing letter 'l')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Crash bug triggered when increasing product quantity - page enters crash state with dark overlay modal saying 'You found a crash bug, examine the page for 5 seconds.'",
+      "severity": 1,
+      "expected_outcome": "Quantity should increase to 3 normally without any errors or crashes",
+      "actual_outcome": "Page went into a crash state with a dark overlay modal and the message 'You found a crash bug, examine the page for 5 seconds.' - all interactive elements became non-functional (0 interactive elements)",
+      "screenshot_path": null
+    }
+  ]
+}

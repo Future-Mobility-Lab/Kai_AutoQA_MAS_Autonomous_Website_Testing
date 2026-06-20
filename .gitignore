@@ -1,0 +1,39 @@
+# Secrets — never commit
+.env
+*.key
+*API KEY*
+*api_key*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Test result artifacts (large binaries — JSON data is committed, these are not)
+results/*/screenshots/
+results/*/html_snapshots/
+results/*/session.mp4
+results/*/bug_screenshots/
+
+# Node
+node_modules/
+
+# IDE / OS
+.cursor/
+.cursorignore
+.DS_Store
+Thumbs.db
+*.swp
+
+# LaTeX / docs (not part of the codebase)
+*.pdf
+*.pptx
+*.docx
+*.mp4
+*.transcript

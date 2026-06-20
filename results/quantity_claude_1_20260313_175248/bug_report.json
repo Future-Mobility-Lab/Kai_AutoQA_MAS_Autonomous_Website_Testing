@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-03-13T17:59:01.544465",
+  "total_bugs": 3,
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "critical": 0,
+      "major": 3,
+      "moderate": 0,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Grand Total calculation is incorrect. Cart Subtotal is $45.00 and Shipping is $7.99, but Grand Total shows $152.99 instead of the correct $52.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should display $52.99 ($45.00 subtotal + $7.99 shipping)",
+      "actual_outcome": "Grand Total displays $152.99, which is $100.00 more than the correct total",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Cart quantity cannot be set higher than 2. When user enters 3 or more in the quantity field and clicks UPDATE, the quantity is reset to 2.",
+      "severity": 2,
+      "expected_outcome": "Cart should allow setting quantities to 3 or more (subject to stock availability)",
+      "actual_outcome": "Cart resets quantity to 2 when 3 or more is entered and UPDATE is clicked",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "Grand Total calculation is incorrect. With Cart Subtotal of $90.00 and Shipping of $7.99, Grand Total should be $97.99, but displays $197.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should equal Cart Subtotal ($90.00) + Shipping ($7.99) = $97.99",
+      "actual_outcome": "Grand Total displays $197.99 instead of the correct $97.99",
+      "screenshot_path": null
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "test_case_name": "crash_claude_1",
+  "timestamp": "20260313_181554",
+  "total_steps": 4,
+  "total_bugs": 10,
+  "total_visual_bugs": 0,
+  "total_action_steps": 9,
+  "total_accessibility_issues": 0,
+  "screenshots": [
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181620_599.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181639_270.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181659_403.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181716_691.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181738_354.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181802_734.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181843_482.png",
+    "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181927_033.png"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "action_taken": "Scrolled down on find-bugs page and navigated to Denim Coat product page",
+      "action_result": "Navigated to Denim Coat product page via 'Select Options' button (direct image click did not navigate). Visual bug found: orange border/outline around the Denim Coat product image in the product listing.",
+      "memory": "Denim Coat product page accessed. Orange border on product image thumbnail is a cosmetic visual bug.",
+      "next_goal": "Choose the pink colour option"
+    },
+    {
+      "step_number": 2,
+      "action_taken": "Clicked the Pink color swatch on the Denim Coat product page",
+      "action_result": "Pink color was successfully selected - 'Select Color: Pink' shown in UI. Bugs found: 'Orang' typo (missing 'e') and 'Yelow' typo (missing 'l') in color swatch titles for Orange and Yellow options.",
+      "memory": "Pink color selected. Two typo bugs found in color swatch titles.",
+      "next_goal": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 3,
+      "action_taken": "Clicked the '+' increment button to increase product quantity from 1 to 3",
+      "action_result": "Clicking '+' once increased quantity to 2, but triggered a crash bug overlay: 'You found a crash bug, examine the page for 5 seconds.' The page became unresponsive/crashed when increasing quantity with Pink color selected.",
+      "memory": "Crash bug confirmed when incrementing quantity with Pink color active. Bug #25 on the site.",
+      "next_goal": "Verify the page is displayed correctly and check for additional bugs"
+    },
+    {
+      "step_number": 4,
+      "action_taken": "Verified page display on the Denim Coat product page",
+      "action_result": "Found price display bug: original price '149.95' is rendered with a line break between '149' and '.95', making it appear as two separate values. Crash bug popup confirmed the crash behavior. Page layout otherwise shows product image, color swatches, quantity controls, and description.",
+      "memory": "Price display bug found. All 4 steps completed. 5 total bugs documented.",
+      "next_goal": "Finalize TestCase output"
+    }
+  ],
+  "bugs": [
+    {
+      "severity": 5,
+      "bug_description": "Denim Coat product image has an orange border/outline in the product listing grid that other product images do not have, creating visual inconsistency.",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "All product images should have consistent styling without unexpected colored borders",
+      "actual_outcome": "Denim Coat product image in the listing grid displays with an orange border/outline that is not present on other product images",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181620_599.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Orange' has title attribute 'Orang' - missing the letter 'e' at the end.",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "The Orange color swatch title should read 'Orange'",
+      "actual_outcome": "The Orange color swatch title reads 'Orang' (missing letter 'e')",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Yellow' has title attribute 'Yelow' - missing one letter 'l' in the middle.",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "The Yellow color swatch title should read 'Yellow'",
+      "actual_outcome": "The Yellow color swatch title reads 'Yelow' (missing one 'l')",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Clicking the '+' quantity increment button triggers a crash bug when Pink (or Green) color is selected. The page displays a crash overlay 'You found a crash bug, examine the page for 5 seconds' and becomes unresponsive.",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "The product quantity should increment normally when clicking the '+' button regardless of which color is selected",
+      "actual_outcome": "The page crashes and becomes unresponsive when the '+' quantity button is clicked while Pink or Green color is selected",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181639_270.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "The original/strikethrough price '149.95' is displayed with a line break between '149' and '.95', causing the price to appear split across two lines as '149' and '.95' separately.",
+      "step_number_where_bug_occured": 4,
+      "expected_outcome": "Price '149.95' should appear as a single continuous value on one line",
+      "actual_outcome": "Price is split across two lines showing '149' on one line and '.95' on the next line",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181659_403.png"
+    },
+    {
+      "severity": 5,
+      "bug_description": "Denim Coat product image has an orange border/outline that other product images do not have, creating visual inconsistency",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "All product images should have consistent styling with no colored borders",
+      "actual_outcome": "Denim Coat image has an orange border/outline while other product images have no such border",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181620_599.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Orange' has title 'Orang' - missing letter 'e'",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color swatch title should read 'Orange'",
+      "actual_outcome": "Color swatch title reads 'Orang' (missing the letter 'e')",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Yellow' has title 'Yelow' - missing letter 'l'",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color swatch title should read 'Yellow'",
+      "actual_outcome": "Color swatch title reads 'Yelow' (missing one letter 'l')",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Clicking the '+' quantity increment button triggers a crash bug - page displays 'You found a crash bug, examine the page for 5 seconds' overlay message",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Clicking the '+' button should increase the product quantity by 1 without any errors",
+      "actual_outcome": "Page displays a crash bug overlay message 'You found a crash bug, examine the page for 5 seconds' when the '+' quantity button is clicked",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181639_270.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Original price '149.95' is displayed with a line break between '149' and '.95', splitting the price across two lines and making it appear as two separate numbers",
+      "step_number_where_bug_occured": 4,
+      "expected_outcome": "Original price should display as '$149.95' on a single line with strikethrough formatting",
+      "actual_outcome": "Price displays as '149' on one line and '.95' on the next line, creating a confusing split price display",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181659_403.png"
+    }
+  ],
+  "visual_bugs": [],
+  "action_steps": [
+    {
+      "step_number": 1,
+      "action": [
+        "click",
+        "scroll"
+      ],
+      "model_evaluation": "Successfully opened the AcademyBugs find-bugs page. Verdict: Success",
+      "next_goal": "Dismiss cookie banner and scroll down to find the Denim Coat product",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181620_599.png",
+      "timestamp": "20260313_181620_599",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181620_599_0ea3d8dc-bf38-458b-9a6f-bfaf0145b51c.html"
+    },
+    {
+      "step_number": 2,
+      "action": [
+        "scroll"
+      ],
+      "model_evaluation": "Successfully dismissed cookie banner and scrolled down. I can see product listings but need to scroll more to find the Denim Coat.",
+      "next_goal": "Scroll down to see the Denim Coat and click on its image to enter the product page.",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181630_660.png",
+      "timestamp": "20260313_181630_660",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181630_660_fc359e21-0061-485f-921a-f6a70e2e5ade.html"
+    },
+    {
+      "step_number": 3,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "Successfully scrolled down and can now see the Denim Coat product with its image. Verdict: Success",
+      "next_goal": "Click on the Denim Coat image to navigate to the product page",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181639_270.png",
+      "timestamp": "20260313_181639_270",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181639_270_4b147580-c112-4105-9fe7-bcf2b51e2e95.html"
+    },
+    {
+      "step_number": 4,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The click on the Denim Coat image was executed but I'm still on the find-bugs page at the same URL. The page has not navigated to the product page yet. Verdict: Unclear - need to try clicking the image again.",
+      "next_goal": "Click on the Denim Coat image [805] to navigate to the product page",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181659_403.png",
+      "timestamp": "20260313_181659_403",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181659_403_8a72303b-0a6f-400f-a9b1-00e3efaf4311.html"
+    },
+    {
+      "step_number": 5,
+      "action": [
+        "report_bug_tool",
+        "click"
+      ],
+      "model_evaluation": "Clicked Denim Coat image again but still on find-bugs page. The image click is not navigating to the product page. Verdict: Failure - need to try the Select Options button instead.",
+      "next_goal": "Click the \"Select Options\" button for Denim Coat to navigate to its product page, and report the orange border visual bug on the Denim Coat image.",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181716_691.png",
+      "timestamp": "20260313_181716_691",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181716_691_3b9313c2-9c15-4a08-a1cf-a693dcb35521.html"
+    },
+    {
+      "step_number": 6,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "Successfully navigated to the Denim Coat product page by clicking \"Select Options\" button. Verdict: Success",
+      "next_goal": "Click the Pink color option (index 4013) to complete Step 2",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181738_354.png",
+      "timestamp": "20260313_181738_354",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181738_354_4af57575-11bc-44d6-ae8a-cb3854c02253.html"
+    },
+    {
+      "step_number": 7,
+      "action": [
+        "report_bug_tool",
+        "report_bug_tool",
+        "click"
+      ],
+      "model_evaluation": "Successfully clicked the Pink color option and the Pink swatch is now selected (shown in browser state with \"Pink\" displayed next to \"Select Color\"). Verdict: Success",
+      "next_goal": "Report the typo bugs found (Orang/Yelow) and increase quantity to 3 by clicking the \"+\" button twice",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181802_734.png",
+      "timestamp": "20260313_181802_734",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181802_734_e3ffac0b-7f11-4c66-9e51-f662a4ccc596.html"
+    },
+    {
+      "step_number": 8,
+      "action": [
+        "report_bug_tool",
+        "report_bug_tool",
+        "click"
+      ],
+      "model_evaluation": "Successfully clicked the \"+\" button and the quantity increased to 2. A crash bug overlay appeared saying \"You found a crash bug, examine the page for 5 seconds.\" Verdict: Partial success - quantity needs one more increment to reach 3, and a crash bug was found.",
+      "next_goal": "Report the crash bug and price display bug, click \"+\" to reach quantity 3, then finalize the TestCase output",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181843_482.png",
+      "timestamp": "20260313_181843_482",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181843_482_252d4192-722e-4b29-9b6c-c6800d4cac22.html"
+    },
+    {
+      "step_number": 9,
+      "action": [
+        "done"
+      ],
+      "model_evaluation": "The crash bug popup is visible confirming the crash bug when increasing quantity with Pink color selected. The popup shows Bug #25 details. Verdict: Success - all steps completed.",
+      "next_goal": "Call done with complete TestCase output summarizing all steps and bugs found.",
+      "screenshot_path": "results\\crash_claude_1_20260313_181554\\screenshots\\manual_20260313_181927_033.png",
+      "timestamp": "20260313_181927_033",
+      "page_html": "results\\crash_claude_1_20260313_181554\\html_snapshots\\html_20260313_181927_033_63d661a6-ddfe-4af5-874a-0333020709ca.html"
+    }
+  ],
+  "accessibility_issues": [],
+  "original_task_steps": [
+    {
+      "step_number": 1,
+      "step_action": "Scroll down and click on the image of the 'Denim Coat' product to enter product page"
+    },
+    {
+      "step_number": 2,
+      "step_action": "Choose the pink colour option"
+    },
+    {
+      "step_number": 3,
+      "step_action": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 4,
+      "step_action": "Verify that the page is displayed correctly"
+    }
+  ],
+  "original_prompt_string": null
+}

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Evaluation Metrics Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9em;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tbody tr:nth-child(even):hover {
+            background: #e9ecef;
+        }
+
+        .metric-cell {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .metric-good {
+            color: #28a745;
+        }
+
+        .metric-medium {
+            color: #ffc107;
+        }
+
+        .metric-poor {
+            color: #dc3545;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-section input,
+        .filter-section select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .sortable:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .sortable::after {
+            content: ' ↕';
+            opacity: 0.5;
+        }
+
+        .sortable.asc::after {
+            content: ' ↑';
+            opacity: 1;
+        }
+
+        .sortable.desc::after {
+            content: ' ↓';
+            opacity: 1;
+        }
+
+        .test-case-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .test-case-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Evaluation Metrics Dashboard</h1>
+            <p>Aggregated metrics for all test case evaluations</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="loadMetrics()">🔄 Refresh Metrics</button>
+            <button class="btn btn-secondary" onclick="exportToCSV()">📥 Export to CSV</button>
+            <div class="filter-section" style="margin-left: auto;">
+                <input type="text" id="searchInput" placeholder="🔍 Search test cases..." oninput="filterTable()">
+                <select id="providerFilter" onchange="filterTable()">
+                    <option value="">All Providers</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="gemini">Gemini</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="messageArea"></div>
+
+        <div class="stats-summary" id="statsSummary" style="display: none;">
+            <!-- Stats will be populated here -->
+        </div>
+
+        <div class="content">
+            <div id="loading" class="loading">Loading metrics</div>
+            <div id="tableContainer" class="table-container" style="display: none;">
+                <table id="metricsTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="sortTable(0)">Test Case</th>
+                            <th class="sortable" onclick="sortTable(1)">Provider</th>
+                            <th class="sortable" onclick="sortTable(2)">Goal Accuracy</th>
+                            <th class="sortable" onclick="sortTable(3)">Bug Precision</th>
+                            <th class="sortable" onclick="sortTable(4)">Bug Recall</th>
+                            <th class="sortable" onclick="sortTable(5)">Bug F1</th>
+                            <th class="sortable" onclick="sortTable(6)">Bug Severity Acc</th>
+                            <th class="sortable" onclick="sortTable(7)">A11y Precision</th>
+                            <th class="sortable" onclick="sortTable(8)">A11y Severity Acc</th>
+                            <th class="sortable" onclick="sortTable(9)">Main Bug Found</th>
+                            <th class="sortable" onclick="sortTable(10)">Bugs Missed</th>
+                            <th class="sortable" onclick="sortTable(11)">Total Bugs</th>
+                            <th class="sortable" onclick="sortTable(12)">Total A11y</th>
+                            <th class="sortable" onclick="sortTable(13)">Execution Time</th>
+                            <th class="sortable" onclick="sortTable(14)">Tokens</th>
+                            <th>Reviewer</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Table rows will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allMetricsData = [];
+        let currentSortColumn = -1;
+        let currentSortDirection = 'asc';
+
+        async function loadMetrics() {
+            const loading = document.getElementById('loading');
+            const tableContainer = document.getElementById('tableContainer');
+            const messageArea = document.getElementById('messageArea');
+            
+            loading.style.display = 'block';
+            tableContainer.style.display = 'none';
+            messageArea.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/all-evaluations');
+                if (!response.ok) {
+                    throw new Error('Failed to load evaluations');
+                }
+
+                const data = await response.json();
+                allMetricsData = data.evaluations || [];
+                
+                if (allMetricsData.length === 0) {
+                    showMessage('No evaluations found. Please create some evaluations first.', 'info');
+                    loading.style.display = 'none';
+                    return;
+                }
+
+                displayStats(allMetricsData);
+                displayTable(allMetricsData);
+                
+                loading.style.display = 'none';
+                tableContainer.style.display = 'block';
+                showMessage(`Loaded ${allMetricsData.length} evaluation(s)`, 'success');
+            } catch (error) {
+                loading.style.display = 'none';
+                showMessage('Error loading metrics: ' + error.message, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        function displayStats(data) {
+            const statsSummary = document.getElementById('statsSummary');
+            
+            const totalTests = data.length;
+            const avgGoalAccuracy = data.reduce((sum, e) => sum + (e.metrics?.goal_completion?.accuracy || 0), 0) / totalTests;
+            const avgBugPrecision = data.reduce((sum, e) => sum + (e.metrics?.bug_reporting?.precision || 0), 0) / totalTests;
+            const avgBugRecall = data.reduce((sum, e) => sum + (e.metrics?.bug_reporting?.recall || 0), 0) / totalTests;
+            const mainBugFound = data.filter(e => e.main_bug_identified).length;
+            const avgA11yPrecision = data.reduce((sum, e) => sum + (e.metrics?.accessibility_issues?.precision || 0), 0) / totalTests;
+            
+            // Calculate average execution time and tokens (only for entries that have these values)
+            const timeEntries = data.filter(e => e.execution_time_seconds !== null && e.execution_time_seconds !== undefined);
+            const avgExecutionTime = timeEntries.length > 0 
+                ? timeEntries.reduce((sum, e) => sum + (e.execution_time_seconds || 0), 0) / timeEntries.length 
+                : 0;
+            
+            const tokenEntries = data.filter(e => e.total_tokens !== null && e.total_tokens !== undefined);
+            const avgTokens = tokenEntries.length > 0 
+                ? tokenEntries.reduce((sum, e) => sum + (e.total_tokens || 0), 0) / tokenEntries.length 
+                : 0;
+
+            statsSummary.innerHTML = `
+                <div class="stat-card">
+                    <h3>${totalTests}</h3>
+                    <p>Total Test Cases</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${(avgGoalAccuracy * 100).toFixed(1)}%</h3>
+                    <p>Avg Goal Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${(avgBugPrecision * 100).toFixed(1)}%</h3>
+                    <p>Avg Bug Precision</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${(avgBugRecall * 100).toFixed(1)}%</h3>
+                    <p>Avg Bug Recall</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${mainBugFound}/${totalTests}</h3>
+                    <p>Main Bug Found</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${(avgA11yPrecision * 100).toFixed(1)}%</h3>
+                    <p>Avg A11y Precision</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${avgExecutionTime > 0 ? avgExecutionTime.toFixed(1) + 's' : '-'}</h3>
+                    <p>Avg Execution Time</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${avgTokens > 0 ? Math.round(avgTokens).toLocaleString() : '-'}</h3>
+                    <p>Avg Tokens</p>
+                </div>
+            `;
+            statsSummary.style.display = 'grid';
+        }
+
+        function displayTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(eval => {
+                const row = document.createElement('tr');
+                const metrics = eval.metrics || {};
+                const goalMetrics = metrics.goal_completion || {};
+                const bugMetrics = metrics.bug_reporting || {};
+                const a11yMetrics = metrics.accessibility_issues || {};
+
+                // Extract provider from test case name (e.g., "cart_gemini_1" -> "gemini")
+                const provider = eval.test_case_name.includes('_gemini_') ? 'Gemini' : 
+                                eval.test_case_name.includes('_openai_') ? 'OpenAI' : 
+                                eval.test_case_name.match(/_gemini\d+/) ? 'Gemini' : 'OpenAI';
+
+                // Extract base test case name (remove provider and run number)
+                const baseName = eval.test_case_name.replace(/_gemini\d+|_openai\d+|_gemini_|_openai_/g, '').replace(/_\d+$/, '');
+
+                const executionTime = eval.execution_time_seconds !== null && eval.execution_time_seconds !== undefined 
+                    ? `${eval.execution_time_minutes ? eval.execution_time_minutes.toFixed(2) + 'm' : ''} (${eval.execution_time_seconds.toFixed(1)}s)`
+                    : '<span style="color: #999;">-</span>';
+                const tokens = eval.total_tokens !== null && eval.total_tokens !== undefined 
+                    ? eval.total_tokens.toLocaleString()
+                    : '<span style="color: #999;">-</span>';
+                
+                row.innerHTML = `
+                    <td><a href="/evaluate?report=${encodeURIComponent(eval.test_case_report_path)}" class="test-case-link" target="_blank">${baseName}</a></td>
+                    <td><span class="badge badge-info">${provider}</span></td>
+                    <td class="metric-cell">${formatMetric(goalMetrics.accuracy)}</td>
+                    <td class="metric-cell">${formatMetric(bugMetrics.precision)}</td>
+                    <td class="metric-cell">${formatMetric(bugMetrics.recall)}</td>
+                    <td class="metric-cell">${formatMetric(bugMetrics.f1_score)}</td>
+                    <td class="metric-cell">${formatMetric(bugMetrics.severity_accuracy)}</td>
+                    <td class="metric-cell">${formatMetric(a11yMetrics.precision)}</td>
+                    <td class="metric-cell">${formatMetric(a11yMetrics.severity_accuracy)}</td>
+                    <td class="metric-cell">${eval.main_bug_identified ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-danger">No</span>'}</td>
+                    <td class="metric-cell">${eval.bugs_missed || 0}</td>
+                    <td class="metric-cell">${bugMetrics.total_bugs || 0}</td>
+                    <td class="metric-cell">${a11yMetrics.total_issues || 0}</td>
+                    <td class="metric-cell">${executionTime}</td>
+                    <td class="metric-cell">${tokens}</td>
+                    <td>${eval.reviewer_name || '-'}</td>
+                    <td>${formatDate(eval.review_date)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function formatMetric(value) {
+            if (value === null || value === undefined || isNaN(value)) {
+                return '<span style="color: #999;">-</span>';
+            }
+            const percentage = (value * 100).toFixed(1);
+            let className = 'metric-medium';
+            if (value >= 0.8) className = 'metric-good';
+            else if (value < 0.5) className = 'metric-poor';
+            return `<span class="${className}">${percentage}%</span>`;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function sortTable(columnIndex) {
+            const headerCells = document.querySelectorAll('thead th');
+            
+            // Update sort indicators
+            headerCells.forEach((cell, idx) => {
+                if (idx === columnIndex) {
+                    if (currentSortColumn === columnIndex) {
+                        currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSortDirection = 'asc';
+                    }
+                    cell.className = `sortable ${currentSortDirection}`;
+                } else {
+                    cell.className = 'sortable';
+                }
+            });
+
+            currentSortColumn = columnIndex;
+            
+            // Sort data
+            allMetricsData.sort((a, b) => {
+                let aVal, bVal;
+                
+                switch(columnIndex) {
+                    case 0: // Test Case
+                        aVal = a.test_case_name || '';
+                        bVal = b.test_case_name || '';
+                        break;
+                    case 1: // Provider
+                        aVal = a.test_case_name.includes('gemini') ? 'Gemini' : 'OpenAI';
+                        bVal = b.test_case_name.includes('gemini') ? 'Gemini' : 'OpenAI';
+                        break;
+                    case 2: // Goal Accuracy
+                        aVal = a.metrics?.goal_completion?.accuracy || 0;
+                        bVal = b.metrics?.goal_completion?.accuracy || 0;
+                        break;
+                    case 3: // Bug Precision
+                        aVal = a.metrics?.bug_reporting?.precision || 0;
+                        bVal = b.metrics?.bug_reporting?.precision || 0;
+                        break;
+                    case 4: // Bug Recall
+                        aVal = a.metrics?.bug_reporting?.recall || 0;
+                        bVal = b.metrics?.bug_reporting?.recall || 0;
+                        break;
+                    case 5: // Bug F1
+                        aVal = a.metrics?.bug_reporting?.f1_score || 0;
+                        bVal = b.metrics?.bug_reporting?.f1_score || 0;
+                        break;
+                    case 6: // Bug Severity Acc
+                        aVal = a.metrics?.bug_reporting?.severity_accuracy || 0;
+                        bVal = b.metrics?.bug_reporting?.severity_accuracy || 0;
+                        break;
+                    case 7: // A11y Precision
+                        aVal = a.metrics?.accessibility_issues?.precision || 0;
+                        bVal = b.metrics?.accessibility_issues?.precision || 0;
+                        break;
+                    case 8: // A11y Severity Acc
+                        aVal = a.metrics?.accessibility_issues?.severity_accuracy || 0;
+                        bVal = b.metrics?.accessibility_issues?.severity_accuracy || 0;
+                        break;
+                    case 9: // Main Bug Found
+                        aVal = a.main_bug_identified ? 1 : 0;
+                        bVal = b.main_bug_identified ? 1 : 0;
+                        break;
+                    case 10: // Bugs Missed
+                        aVal = a.bugs_missed || 0;
+                        bVal = b.bugs_missed || 0;
+                        break;
+                    case 11: // Total Bugs
+                        aVal = a.metrics?.bug_reporting?.total_bugs || 0;
+                        bVal = b.metrics?.bug_reporting?.total_bugs || 0;
+                        break;
+                    case 12: // Total A11y
+                        aVal = a.metrics?.accessibility_issues?.total_issues || 0;
+                        bVal = b.metrics?.accessibility_issues?.total_issues || 0;
+                        break;
+                    case 13: // Execution Time
+                        aVal = a.execution_time_seconds || 0;
+                        bVal = b.execution_time_seconds || 0;
+                        break;
+                    case 14: // Tokens
+                        aVal = a.total_tokens || 0;
+                        bVal = b.total_tokens || 0;
+                        break;
+                    default:
+                        return 0;
+                }
+                
+                if (typeof aVal === 'string') {
+                    return currentSortDirection === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                } else {
+                    return currentSortDirection === 'asc' ? aVal - bVal : bVal - aVal;
+                }
+            });
+
+            displayTable(allMetricsData);
+        }
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const providerFilter = document.getElementById('providerFilter').value;
+            
+            let filtered = allMetricsData.filter(eval => {
+                const matchesSearch = eval.test_case_name.toLowerCase().includes(searchTerm) ||
+                                     (eval.reviewer_name && eval.reviewer_name.toLowerCase().includes(searchTerm));
+                
+                const matchesProvider = !providerFilter || 
+                    (providerFilter === 'openai' && !eval.test_case_name.includes('gemini')) ||
+                    (providerFilter === 'gemini' && eval.test_case_name.includes('gemini'));
+                
+                return matchesSearch && matchesProvider;
+            });
+
+            displayTable(filtered);
+            displayStats(filtered);
+        }
+
+        function exportToCSV() {
+            if (allMetricsData.length === 0) {
+                showMessage('No data to export', 'error');
+                return;
+            }
+
+            const headers = ['Test Case', 'Provider', 'Goal Accuracy', 'Bug Precision', 'Bug Recall', 'Bug F1', 
+                           'Bug Severity Acc', 'A11y Precision', 'A11y Severity Acc', 'Main Bug Found', 
+                           'Bugs Missed', 'Total Bugs', 'Total A11y', 'Execution Time (s)', 'Tokens', 'Reviewer', 'Date'];
+            
+            const rows = allMetricsData.map(eval => {
+                const metrics = eval.metrics || {};
+                const goalMetrics = metrics.goal_completion || {};
+                const bugMetrics = metrics.bug_reporting || {};
+                const a11yMetrics = metrics.accessibility_issues || {};
+                const provider = eval.test_case_name.includes('gemini') ? 'Gemini' : 'OpenAI';
+                
+                return [
+                    eval.test_case_name,
+                    provider,
+                    (goalMetrics.accuracy || 0) * 100,
+                    (bugMetrics.precision || 0) * 100,
+                    (bugMetrics.recall || 0) * 100,
+                    (bugMetrics.f1_score || 0) * 100,
+                    (bugMetrics.severity_accuracy || 0) * 100,
+                    (a11yMetrics.precision || 0) * 100,
+                    (a11yMetrics.severity_accuracy || 0) * 100,
+                    eval.main_bug_identified ? 'Yes' : 'No',
+                    eval.bugs_missed || 0,
+                    bugMetrics.total_bugs || 0,
+                    a11yMetrics.total_issues || 0,
+                    eval.execution_time_seconds || '',
+                    eval.total_tokens || '',
+                    eval.reviewer_name || '',
+                    eval.review_date || ''
+                ];
+            });
+
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `evaluation_metrics_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showMessage('CSV exported successfully', 'success');
+        }
+
+        function showMessage(message, type) {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.className = `message ${type}`;
+            messageArea.textContent = message;
+            messageArea.style.display = 'block';
+            
+            if (type === 'success' || type === 'info') {
+                setTimeout(() => {
+                    messageArea.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Load metrics on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMetrics();
+        });
+    </script>
+</body>
+</html>

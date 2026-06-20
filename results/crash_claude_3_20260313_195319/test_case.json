@@ -1,0 +1,209 @@
+{
+  "test_case_name": "crash_claude_3",
+  "timestamp": "20260313_195319",
+  "total_steps": 4,
+  "total_bugs": 4,
+  "total_visual_bugs": 0,
+  "total_action_steps": 9,
+  "total_accessibility_issues": 0,
+  "screenshots": [
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195344_877.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195355_484.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195404_068.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195418_593.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195431_694.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195451_425.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195510_133.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195538_409.png",
+    "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195614_156.png"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "action_taken": "Scrolled down on the Find Bugs page and clicked on the 'Denim Coat' product image/link to navigate to the product page",
+      "action_result": "Successfully navigated to the Denim Coat product page at academybugs.com/store/denim-coat/. The page shows the product with color options, quantity selector, and ADD TO CART button.",
+      "memory": "On Denim Coat product page. Noticed color option typos: 'Orang' (should be 'Orange') and 'Yelow' (should be 'Yellow')",
+      "next_goal": "Choose the pink colour option"
+    },
+    {
+      "step_number": 2,
+      "action_taken": "Clicked the pink color option swatch on the Denim Coat product page",
+      "action_result": "Pink color was successfully selected. The color selector updated to show 'Pink' as the selected color. The product image may have updated to reflect the pink color variant.",
+      "memory": "Pink color selected. Also noted during this step: color labels 'Orang' and 'Yelow' are typos. Reported both as severity 4 bugs.",
+      "next_goal": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 3,
+      "action_taken": "Clicked the '+' (increment) button twice to increase the product quantity from 1 to 3",
+      "action_result": "Clicking the '+' button triggered a crash bug. A dark overlay appeared on the page with a modal showing 'You found a crash bug, examine the page for 5 seconds.' The page became unresponsive/frozen.",
+      "memory": "Crash bug triggered when increasing quantity with pink color selected. This is Bug #25 on the site. Severity 1 - Critical.",
+      "next_goal": "Verify the page is displayed correctly"
+    },
+    {
+      "step_number": 4,
+      "action_taken": "Verified the page state after increasing quantity",
+      "action_result": "The page displayed a crash bug modal (Bug #25) confirming: 'The page freezes when increasing the product quantity having green or pink colors chosen.' The modal shows Severity: High, Issue Type: Crash, Frequency: Every Time, Environment: All Browsers. The page background was darkened and unresponsive.",
+      "memory": "All 4 steps completed. Total bugs found: 3 (two typos + one crash bug)",
+      "next_goal": "Generate final TestCase output"
+    }
+  ],
+  "bugs": [
+    {
+      "severity": 4,
+      "bug_description": "Color option label 'Orang' is a typo - should be 'Orange'",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "The color option should be labeled 'Orange' with correct spelling",
+      "actual_outcome": "The color option is labeled 'Orang' - missing the letter 'e'",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195344_877.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color option label 'Yelow' is a typo - should be 'Yellow'",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "The color option should be labeled 'Yellow' with correct spelling",
+      "actual_outcome": "The color option is labeled 'Yelow' - missing one letter 'l'",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195344_877.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Crash bug triggered when increasing product quantity with pink (or green) color selected - page becomes unresponsive with dark overlay",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "The product quantity should increase to 3 without any page issues or crashes",
+      "actual_outcome": "The page crashed and became unresponsive when clicking the '+' button to increase quantity from 1 to 3 while pink color was selected. A crash modal appeared and the page was darkened/frozen.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195404_068.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Crash bug triggered when increasing product quantity - page enters crash state with dark overlay modal saying 'You found a crash bug, examine the page for 5 seconds.'",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Quantity should increase to 3 normally without any errors or crashes",
+      "actual_outcome": "Page went into a crash state with a dark overlay modal and the message 'You found a crash bug, examine the page for 5 seconds.' - all interactive elements became non-functional (0 interactive elements)",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195404_068.png"
+    }
+  ],
+  "visual_bugs": [],
+  "action_steps": [
+    {
+      "step_number": 1,
+      "action": [
+        "scroll"
+      ],
+      "model_evaluation": "Successfully navigated to the Find Bugs page at academybugs.com. The page shows a product listing with various items. A cookie consent banner is visible.",
+      "next_goal": "Scroll down to find the 'Denim Coat' product image and click on it.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195344_877.png",
+      "timestamp": "20260313_195344_877",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195344_877_1132ccfd-695b-4d2c-8110-bc3490bc07c2.html"
+    },
+    {
+      "step_number": 2,
+      "action": [
+        "scroll"
+      ],
+      "model_evaluation": "Successfully scrolled down to see more products. I can see the Denim Coat product is partially visible in the browser state. Verdict: Success",
+      "next_goal": "Scroll down to see the Denim Coat product and click on it.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195355_484.png",
+      "timestamp": "20260313_195355_484",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195355_484_e8b83a12-5c14-4549-9f44-63951fb92888.html"
+    },
+    {
+      "step_number": 3,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "Successfully scrolled down to see the Denim Coat product. Verdict: Success",
+      "next_goal": "Click on the Denim Coat product image to enter the product page.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195404_068.png",
+      "timestamp": "20260313_195404_068",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195404_068_4835c4e8-2634-43a4-8432-cdcc2381d509.html"
+    },
+    {
+      "step_number": 4,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The click on the Denim Coat image was executed, but the page still shows the product listing. The navigation may not have completed yet. Verdict: Uncertain - need to try clicking again.",
+      "next_goal": "Click on the Denim Coat product image to navigate to its product page.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195418_593.png",
+      "timestamp": "20260313_195418_593",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195418_593_453a0e8c-b900-4c90-aa36-52e1489c061b.html"
+    },
+    {
+      "step_number": 5,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The Denim Coat product is visible on the page with an orange border around it. The previous click may not have successfully navigated to the product page. Verdict: The page is still showing the product listing.",
+      "next_goal": "Click on the Denim Coat product link (index 816) to navigate to the product page.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195431_694.png",
+      "timestamp": "20260313_195431_694",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195431_694_f10a04ad-8641-4339-8229-2887fe228635.html"
+    },
+    {
+      "step_number": 6,
+      "action": [
+        "report_bug_tool",
+        "report_bug_tool",
+        "click"
+      ],
+      "model_evaluation": "Successfully navigated to the Denim Coat product page. The page shows the product with color options, quantity selector, and ADD TO CART button. Verdict: Success",
+      "next_goal": "Click the pink color option (index 3984) for the Denim Coat product.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195451_425.png",
+      "timestamp": "20260313_195451_425",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195451_425_ef1ee5c2-140d-4842-9fc9-384c8b5a5087.html"
+    },
+    {
+      "step_number": 7,
+      "action": [
+        "click",
+        "click"
+      ],
+      "model_evaluation": "Successfully clicked the pink color option. The screenshot shows \"Pink\" is now selected as the color. Verdict: Success",
+      "next_goal": "Click the \"+\" button twice to increase quantity from 1 to 3 (Step 3)",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195510_133.png",
+      "timestamp": "20260313_195510_133",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195510_133_a90e17bc-54e0-4d4b-85f6-c5196068f4e8.html"
+    },
+    {
+      "step_number": 8,
+      "action": [
+        "report_bug_tool"
+      ],
+      "model_evaluation": "Successfully clicked the \"+\" button twice to increase quantity from 1 to 3. However, this triggered a \"crash bug\" modal overlay on the page. Verdict: Action completed but crash bug was triggered.",
+      "next_goal": "Report the crash bug and finalize the test case output.",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195538_409.png",
+      "timestamp": "20260313_195538_409",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195538_409_343613bf-4d74-4202-906f-babb56a55389.html"
+    },
+    {
+      "step_number": 9,
+      "action": [
+        "done"
+      ],
+      "model_evaluation": "The crash bug modal appeared after increasing quantity to 3 with pink color selected. This confirms Bug #25. All 4 steps have been completed. Verdict: Success",
+      "next_goal": "Call done with complete TestCase output",
+      "screenshot_path": "results\\crash_claude_3_20260313_195319\\screenshots\\manual_20260313_195614_156.png",
+      "timestamp": "20260313_195614_156",
+      "page_html": "results\\crash_claude_3_20260313_195319\\html_snapshots\\html_20260313_195614_156_fba78914-70d1-4382-a498-3e2e85aed639.html"
+    }
+  ],
+  "accessibility_issues": [],
+  "original_task_steps": [
+    {
+      "step_number": 1,
+      "step_action": "Scroll down and click on the image of the 'Denim Coat' product to enter product page"
+    },
+    {
+      "step_number": 2,
+      "step_action": "Choose the pink colour option"
+    },
+    {
+      "step_number": 3,
+      "step_action": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 4,
+      "step_action": "Verify that the page is displayed correctly"
+    }
+  ],
+  "original_prompt_string": null
+}

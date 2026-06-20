@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-03-13T18:22:44.279713",
+  "total_bugs": 5,
+  "summary": {
+    "total": 5,
+    "by_severity": {
+      "critical": 1,
+      "major": 0,
+      "moderate": 0,
+      "minor": 3,
+      "cosmetic": 1
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 1,
+      "bug_description": "Denim Coat product image has an orange border/outline that other product images do not have, creating visual inconsistency",
+      "severity": 5,
+      "expected_outcome": "All product images should have consistent styling with no colored borders",
+      "actual_outcome": "Denim Coat image has an orange border/outline while other product images have no such border",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Color swatch for 'Orange' has title 'Orang' - missing letter 'e'",
+      "severity": 4,
+      "expected_outcome": "Color swatch title should read 'Orange'",
+      "actual_outcome": "Color swatch title reads 'Orang' (missing the letter 'e')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Color swatch for 'Yellow' has title 'Yelow' - missing letter 'l'",
+      "severity": 4,
+      "expected_outcome": "Color swatch title should read 'Yellow'",
+      "actual_outcome": "Color swatch title reads 'Yelow' (missing one letter 'l')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Clicking the '+' quantity increment button triggers a crash bug - page displays 'You found a crash bug, examine the page for 5 seconds' overlay message",
+      "severity": 1,
+      "expected_outcome": "Clicking the '+' button should increase the product quantity by 1 without any errors",
+      "actual_outcome": "Page displays a crash bug overlay message 'You found a crash bug, examine the page for 5 seconds' when the '+' quantity button is clicked",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "Original price '149.95' is displayed with a line break between '149' and '.95', splitting the price across two lines and making it appear as two separate numbers",
+      "severity": 4,
+      "expected_outcome": "Original price should display as '$149.95' on a single line with strikethrough formatting",
+      "actual_outcome": "Price displays as '149' on one line and '.95' on the next line, creating a confusing split price display",
+      "screenshot_path": null
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "test_case_name": "crash_claude_1",
+  "execution_summary": "The test execution began by navigating to the AcademyBugs find-bugs page, dismissing the cookie banner, and scrolling through the product listings to locate the Denim Coat product. During this initial phase, it was discovered that clicking directly on the Denim Coat product image did not navigate to the product page \u2014 the 'Select Options' button had to be used instead. An orange border/outline visual inconsistency on the Denim Coat image was also identified at this stage.\n\nOnce on the Denim Coat product page, the Pink color swatch was selected successfully. While reviewing the color swatches, two typo bugs were identified: the 'Orange' swatch was labeled 'Orang' (missing the letter 'e') and the 'Yellow' swatch was labeled 'Yelow' (missing one 'l'). A price display bug was also identified where the original price '149.95' was rendered with a line break splitting it into '149' and '.95' on separate lines.\n\nThe test then proceeded to increase the product quantity by clicking the '+' increment button. Clicking the '+' button once increased the quantity to 2 but immediately triggered a crash bug overlay displaying 'You found a crash bug, examine the page for 5 seconds', causing the page to become unresponsive. This crash was confirmed to occur specifically when Pink (or Green) color is selected.\n\nAll required test steps were completed: the Denim Coat product page was accessed, the Pink color option was selected, and an attempt to increment quantity to 3 was made. A total of 5 distinct bugs were documented across the test run, including a critical crash bug, cosmetic/visual inconsistencies, typos, and a price display formatting issue.",
+  "goal_completed": true,
+  "total_action_steps": 9,
+  "compiled_bugs": [
+    {
+      "severity": 5,
+      "bug_description": "Denim Coat product image has an orange border/outline in the product listing grid that other product images do not have, creating visual inconsistency.",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "All product images should have consistent styling without unexpected colored borders",
+      "actual_outcome": "Denim Coat product image in the listing grid displays with an orange border/outline that is not present on other product images",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down through the product listing grid). Step 2: [BUG OCCURS] While browsing the product listing grid, the Denim Coat product image is observed to have an orange border/outline that is not present on any other product images, creating a visual inconsistency.",
+      "related_agent_step": {
+        "step_number": 1,
+        "action_taken": "Scrolled down on find-bugs page and navigated to Denim Coat product page",
+        "action_result": "Navigated to Denim Coat product page via 'Select Options' button (direct image click did not navigate). Visual bug found: orange border/outline around the Denim Coat product image in the product listing.",
+        "memory": "Denim Coat product page accessed. Orange border on product image thumbnail is a cosmetic visual bug.",
+        "next_goal": "Choose the pink colour option"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Orange' has title attribute 'Orang' - missing the letter 'e' at the end.",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "The Orange color swatch title should read 'Orange'",
+      "actual_outcome": "The Orange color swatch title reads 'Orang' (missing letter 'e')",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button as direct image click did not navigate). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Orange' color swatch has a title/tooltip that reads 'Orang' instead of 'Orange', missing the letter 'e'.",
+      "related_agent_step": {
+        "step_number": 2,
+        "action_taken": "Clicked the Pink color swatch on the Denim Coat product page",
+        "action_result": "Pink color was successfully selected - 'Select Color: Pink' shown in UI. Bugs found: 'Orang' typo (missing 'e') and 'Yelow' typo (missing 'l') in color swatch titles for Orange and Yellow options.",
+        "memory": "Pink color selected. Two typo bugs found in color swatch titles.",
+        "next_goal": "Increase the product quantity to 3"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Yellow' has title attribute 'Yelow' - missing one letter 'l' in the middle.",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "The Yellow color swatch title should read 'Yellow'",
+      "actual_outcome": "The Yellow color swatch title reads 'Yelow' (missing one 'l')",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button as direct image click did not navigate). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Yellow' color swatch has a title/tooltip that reads 'Yelow' instead of 'Yellow', missing one letter 'l'.",
+      "related_agent_step": {
+        "step_number": 2,
+        "action_taken": "Clicked the Pink color swatch on the Denim Coat product page",
+        "action_result": "Pink color was successfully selected - 'Select Color: Pink' shown in UI. Bugs found: 'Orang' typo (missing 'e') and 'Yelow' typo (missing 'l') in color swatch titles for Orange and Yellow options.",
+        "memory": "Pink color selected. Two typo bugs found in color swatch titles.",
+        "next_goal": "Increase the product quantity to 3"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "severity": 1,
+      "bug_description": "Clicking the '+' quantity increment button triggers a crash bug when Pink (or Green) color is selected. The page displays a crash overlay 'You found a crash bug, examine the page for 5 seconds' and becomes unresponsive.",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "The product quantity should increment normally when clicking the '+' button regardless of which color is selected",
+      "actual_outcome": "The page crashes and becomes unresponsive when the '+' quantity button is clicked while Pink or Green color is selected",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch (clicked the Pink color option; 'Select Color: Pink' confirmed in UI). Step 4: [BUG OCCURS] Click the '+' quantity increment button \u2014 the page immediately displays a crash overlay message 'You found a crash bug, examine the page for 5 seconds' and becomes unresponsive instead of incrementing the quantity.",
+      "related_agent_step": {
+        "step_number": 3,
+        "action_taken": "Clicked the '+' increment button to increase product quantity from 1 to 3",
+        "action_result": "Clicking '+' once increased quantity to 2, but triggered a crash bug overlay: 'You found a crash bug, examine the page for 5 seconds.' The page became unresponsive/crashed when increasing quantity with Pink color selected.",
+        "memory": "Crash bug confirmed when incrementing quantity with Pink color active. Bug #25 on the site.",
+        "next_goal": "Verify the page is displayed correctly and check for additional bugs"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "The original/strikethrough price '149.95' is displayed with a line break between '149' and '.95', causing the price to appear split across two lines as '149' and '.95' separately.",
+      "step_number_where_bug_occured": 4,
+      "expected_outcome": "Price '149.95' should appear as a single continuous value on one line",
+      "actual_outcome": "Price is split across two lines showing '149' on one line and '.95' on the next line",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch. Step 4: Attempt to increase quantity (clicked '+' button, triggering crash overlay). Step 5: [BUG OCCURS] After the crash overlay appears, inspect the product price display \u2014 the original/strikethrough price '149.95' is rendered with a line break between '149' and '.95', making it appear as two separate values on two lines instead of a single continuous price.",
+      "related_agent_step": {
+        "step_number": 4,
+        "action_taken": "Verified page display on the Denim Coat product page",
+        "action_result": "Found price display bug: original price '149.95' is rendered with a line break between '149' and '.95', making it appear as two separate values. Crash bug popup confirmed the crash behavior. Page layout otherwise shows product image, color swatches, quantity controls, and description.",
+        "memory": "Price display bug found. All 4 steps completed. 5 total bugs documented.",
+        "next_goal": "Finalize TestCase output"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "severity": 5,
+      "bug_description": "Denim Coat product image has an orange border/outline that other product images do not have, creating visual inconsistency",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "All product images should have consistent styling with no colored borders",
+      "actual_outcome": "Denim Coat image has an orange border/outline while other product images have no such border",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down through the product listing grid). Step 2: [BUG OCCURS] While browsing the product listing grid, the Denim Coat product image is observed to have an orange border/outline that is not present on any other product images, creating a visual inconsistency.",
+      "related_agent_step": {
+        "step_number": 1,
+        "action_taken": "Scrolled down on find-bugs page and navigated to Denim Coat product page",
+        "action_result": "Navigated to Denim Coat product page via 'Select Options' button (direct image click did not navigate). Visual bug found: orange border/outline around the Denim Coat product image in the product listing.",
+        "memory": "Denim Coat product page accessed. Orange border on product image thumbnail is a cosmetic visual bug.",
+        "next_goal": "Choose the pink colour option"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Orange' has title 'Orang' - missing letter 'e'",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color swatch title should read 'Orange'",
+      "actual_outcome": "Color swatch title reads 'Orang' (missing the letter 'e')",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Orange' swatch title reads 'Orang' instead of 'Orange'.",
+      "related_agent_step": {
+        "step_number": 2,
+        "action_taken": "Clicked the Pink color swatch on the Denim Coat product page",
+        "action_result": "Pink color was successfully selected - 'Select Color: Pink' shown in UI. Bugs found: 'Orang' typo (missing 'e') and 'Yelow' typo (missing 'l') in color swatch titles for Orange and Yellow options.",
+        "memory": "Pink color selected. Two typo bugs found in color swatch titles.",
+        "next_goal": "Increase the product quantity to 3"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color swatch for 'Yellow' has title 'Yelow' - missing letter 'l'",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color swatch title should read 'Yellow'",
+      "actual_outcome": "Color swatch title reads 'Yelow' (missing one letter 'l')",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Yellow' swatch title reads 'Yelow' instead of 'Yellow'.",
+      "related_agent_step": {
+        "step_number": 2,
+        "action_taken": "Clicked the Pink color swatch on the Denim Coat product page",
+        "action_result": "Pink color was successfully selected - 'Select Color: Pink' shown in UI. Bugs found: 'Orang' typo (missing 'e') and 'Yelow' typo (missing 'l') in color swatch titles for Orange and Yellow options.",
+        "memory": "Pink color selected. Two typo bugs found in color swatch titles.",
+        "next_goal": "Increase the product quantity to 3"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "severity": 1,
+      "bug_description": "Clicking the '+' quantity increment button triggers a crash bug - page displays 'You found a crash bug, examine the page for 5 seconds' overlay message",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Clicking the '+' button should increase the product quantity by 1 without any errors",
+      "actual_outcome": "Page displays a crash bug overlay message 'You found a crash bug, examine the page for 5 seconds' when the '+' quantity button is clicked",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch (clicked the Pink color option). Step 4: [BUG OCCURS] Click the '+' quantity increment button \u2014 the page displays a crash overlay 'You found a crash bug, examine the page for 5 seconds' instead of incrementing the quantity.",
+      "related_agent_step": {
+        "step_number": 3,
+        "action_taken": "Clicked the '+' increment button to increase product quantity from 1 to 3",
+        "action_result": "Clicking '+' once increased quantity to 2, but triggered a crash bug overlay: 'You found a crash bug, examine the page for 5 seconds.' The page became unresponsive/crashed when increasing quantity with Pink color selected.",
+        "memory": "Crash bug confirmed when incrementing quantity with Pink color active. Bug #25 on the site.",
+        "next_goal": "Verify the page is displayed correctly and check for additional bugs"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "severity": 4,
+      "bug_description": "Original price '149.95' is displayed with a line break between '149' and '.95', splitting the price across two lines and making it appear as two separate numbers",
+      "step_number_where_bug_occured": 4,
+      "expected_outcome": "Original price should display as '$149.95' on a single line with strikethrough formatting",
+      "actual_outcome": "Price displays as '149' on one line and '.95' on the next line, creating a confusing split price display",
+      "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch. Step 4: Click the '+' quantity button (crash overlay appeared). Step 5: [BUG OCCURS] Inspect the price display on the product page \u2014 the original price '149.95' is split across two lines with '149' on one line and '.95' on the next, making it appear as two separate values.",
+      "related_agent_step": {
+        "step_number": 4,
+        "action_taken": "Verified page display on the Denim Coat product page",
+        "action_result": "Found price display bug: original price '149.95' is rendered with a line break between '149' and '.95', making it appear as two separate values. Crash bug popup confirmed the crash behavior. Page layout otherwise shows product image, color swatches, quantity controls, and description.",
+        "memory": "Price display bug found. All 4 steps completed. 5 total bugs documented.",
+        "next_goal": "Finalize TestCase output"
+      },
+      "related_action_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "deduplicated_bugs": [
+    {
+      "bug_category": "Visual/Cosmetic Inconsistency - Product Image Border",
+      "description": "The Denim Coat product image in the listing grid displays with an unexpected orange border/outline that is not present on other product images, creating a visual inconsistency across the product listing.",
+      "severity": 5,
+      "occurrences": [
+        {
+          "step_number_where_bug_occured": 1,
+          "bug_description": "Denim Coat product image has an orange border/outline in the product listing grid that other product images do not have, creating visual inconsistency.",
+          "expected_outcome": "All product images should have consistent styling without unexpected colored borders",
+          "actual_outcome": "Denim Coat product image in the listing grid displays with an orange border/outline that is not present on other product images",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down through the product listing grid). Step 2: [BUG OCCURS] While browsing the product listing grid, the Denim Coat product image is observed to have an orange border/outline that is not present on any other product images, creating a visual inconsistency.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 1,
+          "bug_description": "Denim Coat product image has an orange border/outline that other product images do not have, creating visual inconsistency",
+          "expected_outcome": "All product images should have consistent styling with no colored borders",
+          "actual_outcome": "Denim Coat image has an orange border/outline while other product images have no such border",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down through the product listing grid). Step 2: [BUG OCCURS] While browsing the product listing grid, the Denim Coat product image is observed to have an orange border/outline that is not present on any other product images, creating a visual inconsistency.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "total_occurrences": 2
+    },
+    {
+      "bug_category": "Text/Typo Errors - Color Swatch Labels",
+      "description": "Color swatches on the Denim Coat product page contain typos in their title attributes. The 'Orange' swatch is labeled 'Orang' (missing 'e') and the 'Yellow' swatch is labeled 'Yelow' (missing one 'l'), indicating systematic labeling errors in the color swatch configuration.",
+      "severity": 4,
+      "occurrences": [
+        {
+          "step_number_where_bug_occured": 2,
+          "bug_description": "Color swatch for 'Orange' has title attribute 'Orang' - missing the letter 'e' at the end.",
+          "expected_outcome": "The Orange color swatch title should read 'Orange'",
+          "actual_outcome": "The Orange color swatch title reads 'Orang' (missing letter 'e')",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button as direct image click did not navigate). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Orange' color swatch has a title/tooltip that reads 'Orang' instead of 'Orange', missing the letter 'e'.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 2,
+          "bug_description": "Color swatch for 'Yellow' has title attribute 'Yelow' - missing one letter 'l' in the middle.",
+          "expected_outcome": "The Yellow color swatch title should read 'Yellow'",
+          "actual_outcome": "The Yellow color swatch title reads 'Yelow' (missing one 'l')",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button as direct image click did not navigate). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Yellow' color swatch has a title/tooltip that reads 'Yelow' instead of 'Yellow', missing one letter 'l'.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 2,
+          "bug_description": "Color swatch for 'Orange' has title 'Orang' - missing letter 'e'",
+          "expected_outcome": "Color swatch title should read 'Orange'",
+          "actual_outcome": "Color swatch title reads 'Orang' (missing the letter 'e')",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Orange' swatch title reads 'Orang' instead of 'Orange'.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 2,
+          "bug_description": "Color swatch for 'Yellow' has title 'Yelow' - missing letter 'l'",
+          "expected_outcome": "Color swatch title should read 'Yellow'",
+          "actual_outcome": "Color swatch title reads 'Yelow' (missing one letter 'l')",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: [BUG OCCURS] On the Denim Coat product page, inspect the color swatches \u2014 the 'Yellow' swatch title reads 'Yelow' instead of 'Yellow'.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "total_occurrences": 4
+    },
+    {
+      "bug_category": "Critical Crash - Quantity Increment with Color Selected",
+      "description": "A critical crash bug occurs on the Denim Coat product page when the '+' quantity increment button is clicked while the Pink (or Green) color option is selected. The page becomes unresponsive and displays a crash overlay message, preventing users from adjusting quantity and completing a purchase.",
+      "severity": 1,
+      "occurrences": [
+        {
+          "step_number_where_bug_occured": 3,
+          "bug_description": "Clicking the '+' quantity increment button triggers a crash bug when Pink (or Green) color is selected. The page displays a crash overlay 'You found a crash bug, examine the page for 5 seconds' and becomes unresponsive.",
+          "expected_outcome": "The product quantity should increment normally when clicking the '+' button regardless of which color is selected",
+          "actual_outcome": "The page crashes and becomes unresponsive when the '+' quantity button is clicked while Pink or Green color is selected",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch (clicked the Pink color option; 'Select Color: Pink' confirmed in UI). Step 4: [BUG OCCURS] Click the '+' quantity increment button \u2014 the page immediately displays a crash overlay message 'You found a crash bug, examine the page for 5 seconds' and becomes unresponsive instead of incrementing the quantity.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 3,
+          "bug_description": "Clicking the '+' quantity increment button triggers a crash bug - page displays 'You found a crash bug, examine the page for 5 seconds' overlay message",
+          "expected_outcome": "Clicking the '+' button should increase the product quantity by 1 without any errors",
+          "actual_outcome": "Page displays a crash bug overlay message 'You found a crash bug, examine the page for 5 seconds' when the '+' quantity button is clicked",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch (clicked the Pink color option). Step 4: [BUG OCCURS] Click the '+' quantity increment button \u2014 the page displays a crash overlay 'You found a crash bug, examine the page for 5 seconds' instead of incrementing the quantity.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "total_occurrences": 2
+    },
+    {
+      "bug_category": "Price Display Formatting Error",
+      "description": "The original/strikethrough price on the Denim Coat product page is rendered incorrectly with a line break inserted between the integer and decimal portions of the price ('149' and '.95'), causing the price to display across two lines and appear as two separate values rather than a single formatted price.",
+      "severity": 4,
+      "occurrences": [
+        {
+          "step_number_where_bug_occured": 4,
+          "bug_description": "The original/strikethrough price '149.95' is displayed with a line break between '149' and '.95', causing the price to appear split across two lines as '149' and '.95' separately.",
+          "expected_outcome": "Price '149.95' should appear as a single continuous value on one line",
+          "actual_outcome": "Price is split across two lines showing '149' on one line and '.95' on the next line",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch. Step 4: Attempt to increase quantity (clicked '+' button, triggering crash overlay). Step 5: [BUG OCCURS] Inspect the product price display on the Denim Coat product page \u2014 the original/strikethrough price '149.95' is rendered with a line break between '149' and '.95', making it appear as two separate values on two lines instead of a single continuous price.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "step_number_where_bug_occured": 4,
+          "bug_description": "Original price '149.95' is displayed with a line break between '149' and '.95', splitting the price across two lines and making it appear as two separate numbers",
+          "expected_outcome": "Original price should display as '$149.95' on a single line with strikethrough formatting",
+          "actual_outcome": "Price displays as '149' on one line and '.95' on the next line, creating a confusing split price display",
+          "steps_to_reproduce": "Step 1: Navigate to the AcademyBugs find-bugs page (opened the page, dismissed the cookie banner, scrolled down to find the Denim Coat product). Step 2: Navigate to Denim Coat product page (clicked 'Select Options' button). Step 3: Select the Pink color swatch. Step 4: Click the '+' quantity button (crash overlay appeared). Step 5: [BUG OCCURS] Inspect the price display on the product page \u2014 the original price '149.95' is split across two lines with '149' on one line and '.95' on the next, making it appear as two separate values.",
+          "screenshot_path": null,
+          "related_action_steps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "total_occurrences": 2
+    }
+  ],
+  "visual_bugs": [],
+  "deduplicated_accessibility_issues": [],
+  "timestamp": "20260313_182244",
+  "metadata": {
+    "total_agent_steps": 4,
+    "original_bug_count": 10,
+    "original_visual_bug_count": 0,
+    "original_accessibility_issue_count": 0,
+    "total_execution_time_seconds": 242.1,
+    "total_execution_time_minutes": 4.03,
+    "execution_start_time": "2026-03-13 18:15:55",
+    "execution_end_time": "2026-03-13 18:19:57",
+    "agent_token_usage": {
+      "vision_agent": {
+        "total_tokens": 16133,
+        "prompt_tokens": 14961,
+        "completion_tokens": 1172
+      },
+      "accessibility_agent": {
+        "total_tokens": 193093,
+        "prompt_tokens": 189654,
+        "completion_tokens": 3439
+      },
+      "reporter_agent": {
+        "total_tokens": 14274,
+        "prompt_tokens": 7507,
+        "completion_tokens": 6767
+      }
+    },
+    "total_tokens_all_agents": 223500,
+    "total_prompt_tokens": 212122,
+    "total_completion_tokens": 11378
+  }
+}

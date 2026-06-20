@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Evaluation Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .test-case-name {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .file-loader {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .file-loader-content {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .load-btn, .save-btn, .calculate-btn {
+            padding: 12px 24px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .load-btn:hover, .save-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .calculate-btn {
+            background: #007bff;
+        }
+
+        .calculate-btn:hover {
+            background: #0056b3;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: #555;
+            margin: 20px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .goal-status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .goal-status.true {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .goal-status.false {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .bug-item, .accessibility-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .bug-header, .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bug-info, .issue-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .agent-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .agent-badge-web {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 1px solid #90caf9;
+        }
+
+        .agent-badge-vision {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            border: 1px solid #ba68c8;
+        }
+
+        .agent-badge-deduplicated {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffb74d;
+        }
+
+        .bug-screenshot, .issue-screenshot {
+            max-width: 300px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .evaluation-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .control-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .control-group input[type="checkbox"],
+        .control-group input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+
+        .control-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 80px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .metrics-section {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .metric-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .confusion-matrix {
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        .confusion-matrix table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .confusion-matrix th,
+        .confusion-matrix td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .confusion-matrix th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .confusion-matrix td.tp {
+            background: #d4edda;
+        }
+
+        .confusion-matrix td.fp {
+            background: #f8d7da;
+        }
+
+        .confusion-matrix td.tn {
+            background: #d1ecf1;
+        }
+
+        .confusion-matrix td.fn {
+            background: #fff3cd;
+        }
+
+        .reviewer-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-info input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+            margin-left: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .occurrence-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+
+        .occurrence-screenshot {
+            max-width: 200px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .video-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .video-container h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .step-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .step-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .step-field {
+            margin-bottom: 12px;
+        }
+
+        .step-field strong {
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .step-field-content {
+            color: #333;
+            line-height: 1.6;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .action-list {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e7f3ff;
+            border-radius: 4px;
+            margin: 2px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Test Case Evaluation Tool</h1>
+            <p>Evaluate the accuracy of agent-generated test case reports</p>
+            <div class="test-case-name" id="testCaseNameDisplay" style="display: none;"></div>
+        </header>
+
+        <div class="file-loader">
+            <div class="file-loader-content">
+                <label for="fileInput" class="file-input-label">📁 Load Report JSON</label>
+                <input type="file" id="fileInput" accept=".json">
+                <button class="load-btn" onclick="loadReportFromFile()">Load</button>
+                <select id="reportSelector" style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; background: white; cursor: pointer; min-width: 300px;" onchange="loadSelectedReport()">
+                    <option value="">Select a test case report...</option>
+                </select>
+                <button class="load-btn" onclick="refreshReportList()" title="Refresh list of available reports">🔄 Refresh</button>
+                <button class="calculate-btn" onclick="calculateMetrics()" id="calculateBtn" style="display:none;">Calculate Metrics</button>
+                <button class="save-btn" onclick="saveEvaluation()" id="saveBtn" style="display:none;">💾 Save Evaluation</button>
+            </div>
+            <div id="messageArea"></div>
+        </div>
+
+        <div class="content" id="contentArea" style="display:none;">
+            <!-- Video Section at the very top -->
+            <div class="video-container" id="videoContainer" style="display:none;">
+                <h2>🎬 Test Execution Video</h2>
+                <div class="video-wrapper">
+                    <video id="testVideo" controls>
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <!-- Original Task Steps Section -->
+            <div class="section" id="originalTaskStepsSection" style="display:none;">
+                <h2>📋 Original Task Steps</h2>
+                <div id="originalTaskStepsContent"></div>
+            </div>
+
+            <!-- Steps Taken Section -->
+            <div class="section" id="stepsPromptsSection" style="display:none;">
+                <h2>📝 Steps Taken (Action Steps with Prompts and Goals)</h2>
+                <div id="stepsPromptsContent"></div>
+            </div>
+
+            <div class="reviewer-info">
+                <label><strong>Reviewer Name:</strong></label>
+                <input type="text" id="reviewerName" placeholder="Enter your name (optional)">
+            </div>
+
+            <!-- Goal Completion Section -->
+            <div class="section">
+                <h2>🎯 Goal Completion Assessment</h2>
+                <div class="info-card">
+                    <p><strong>Agent's Prediction:</strong> 
+                        <span class="goal-status" id="agentGoalPrediction"></span>
+                    </p>
+                    <div id="executionMetrics" style="margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 6px;">
+                        <p><strong>⏱️ Execution Time:</strong> <span id="executionTime">Loading...</span></p>
+                        <p style="margin-top: 8px;"><strong>📊 Total Action Steps:</strong> <span id="totalActionSteps">-</span></p>
+                        <div id="tokenUsageSection" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd; display: none;">
+                            <p style="margin-bottom: 8px;"><strong>💰 Token Usage:</strong></p>
+                            <p style="margin-left: 15px; margin-top: 5px;"><strong>Total:</strong> <span id="totalTokens">-</span></p>
+                            <p style="margin-left: 15px; margin-top: 5px;"><strong>Prompt:</strong> <span id="promptTokens">-</span> | <strong>Completion:</strong> <span id="completionTokens">-</span></p>
+                            <div id="agentTokenBreakdown" style="margin-top: 10px; margin-left: 15px; font-size: 0.9em;"></div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Execution Summary:</strong></p>
+                    <p id="executionSummary" style="margin-top: 10px; color: #666; line-height: 1.6;"></p>
+                </div>
+                <div class="control-group">
+                    <label><strong>Human Assessment:</strong></label>
+                    <label><input type="radio" name="goalCompletion" value="true"> ✅ Goal was completed</label>
+                    <label><input type="radio" name="goalCompletion" value="false"> ❌ Goal was not completed</label>
+                </div>
+                <div class="control-group" style="margin-top: 15px;">
+                    <label><strong>Main Bug Identification:</strong></label>
+                    <label><input type="checkbox" id="mainBugIdentified" style="margin-left: 10px;"> ✅ System identified the primary/main bug associated with this test case</label>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 5px;">
+                        Check this if the system was able to locate and report the main bug that this test case was designed to detect.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bug Evaluation Section -->
+            <div class="section" id="bugSection">
+                <h2>🐛 Bug Evaluation</h2>
+                <div class="control-group" style="margin-bottom: 20px; background: #fff3cd; border: 1px solid #ffc107;">
+                    <label><strong>Bugs Missed (False Negatives):</strong></label>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 5px; margin-bottom: 10px;">
+                        Enter the number of bugs that existed in the test case but were <strong>not</strong> reported by the agents.
+                    </p>
+                    <input type="number" id="bugsMissedInput" min="0" value="0" style="width: 100px; padding: 8px; font-size: 1em; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div id="bugEvaluations"></div>
+            </div>
+
+            <!-- Accessibility Issue Evaluation Section -->
+            <div class="section" id="accessibilitySection">
+                <h2>♿ Accessibility Issue Evaluation</h2>
+                <div id="accessibilityEvaluations"></div>
+            </div>
+
+            <!-- Metrics Section -->
+            <div class="metrics-section" id="metricsSection" style="display:none;">
+                <h2>📈 Evaluation Metrics</h2>
+                <div id="metricsDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentReport = null;
+        let currentEvaluation = null;
+        let reportPath = null;
+        let availableReports = []; // Store all available reports for switching
+
+        // Helper function to convert file paths to HTTP URLs
+        function getImageUrl(path) {
+            if (!path) return '';
+            // Convert Windows paths to forward slashes
+            path = path.replace(/\\/g, '/');
+            // If it's already a relative path, use it directly
+            if (path.startsWith('results/') || path.startsWith('/results/')) {
+                return '/' + path.replace(/^\/+/, '');
+            }
+            // If it's an absolute path, try to extract the relative part
+            const resultsIndex = path.indexOf('results/');
+            if (resultsIndex !== -1) {
+                return '/' + path.substring(resultsIndex);
+            }
+            // Default: assume it's relative to results
+            return '/results/' + path.replace(/^\/+/, '');
+        }
+
+        // Helper function to extract folder name from report path
+        function extractFolderNameFromReportPath(reportPath) {
+            if (!reportPath) return null;
+            
+            // Report path format: "{test_case_name}_{timestamp}/report.json" or full path
+            // Examples: "simple_1_20251103_225044/report.json" or "cart_gemini_1_20251103_225044/report.json"
+            
+            // Try to extract from full path first (most reliable)
+            const resultsIndex = reportPath.indexOf('results/');
+            if (resultsIndex !== -1) {
+                const afterResults = reportPath.substring(resultsIndex + 'results/'.length);
+                const folderParts = afterResults.split('/');
+                if (folderParts.length > 0 && folderParts[0]) {
+                    return folderParts[0];
+                }
+            }
+            
+            // Fallback: extract from path parts
+            const parts = reportPath.split('/');
+            if (parts.length >= 2) {
+                // Second to last part should be the folder name
+                const folderName = parts[parts.length - 2];
+                // Accept any folder name that ends with a timestamp pattern (YYYYMMDD_HHMMSS)
+                // The timestamp is 15 characters, so we check if the last 15 characters match
+                if (folderName && folderName.length >= 15) {
+                    const last15 = folderName.substring(folderName.length - 15);
+                    // Check if last 15 characters match timestamp format (8 digits, underscore, 6 digits)
+                    if (/^\d{8}_\d{6}$/.test(last15)) {
+                        return folderName;
+                    }
+                }
+                // Also accept any folder name that contains an underscore (for backward compatibility)
+                if (folderName && folderName.includes('_')) {
+                    return folderName;
+                }
+            }
+            
+            return null;
+        }
+
+        // Function to load video based on report path
+        async function loadVideo(reportPath) {
+            const videoContainer = document.getElementById('videoContainer');
+            const videoElement = document.getElementById('testVideo');
+            
+            if (!videoContainer || !videoElement) {
+                return;
+            }
+
+            const folderName = extractFolderNameFromReportPath(reportPath);
+            if (!folderName) {
+                console.log('Could not extract folder name from report path:', reportPath);
+                videoContainer.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/video/${folderName}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                if (data.video_path) {
+                    // Set video source
+                    videoElement.src = '/' + data.video_path;
+                    videoContainer.style.display = 'block';
+                    console.log('Video loaded:', data.video_path);
+                } else {
+                    console.log('No video found for folder:', folderName, data.error || '');
+                    videoContainer.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error loading video:', error);
+                videoContainer.style.display = 'none';
+            }
+        }
+
+        // Function to load and display original task steps and action steps
+        async function loadStepPromptsAndGoals(reportPath) {
+            const originalTaskSection = document.getElementById('originalTaskStepsSection');
+            const originalTaskContent = document.getElementById('originalTaskStepsContent');
+            const stepsSection = document.getElementById('stepsPromptsSection');
+            const stepsContent = document.getElementById('stepsPromptsContent');
+            
+            if (!stepsSection || !stepsContent || !originalTaskSection || !originalTaskContent) {
+                return;
+            }
+
+            const folderName = extractFolderNameFromReportPath(reportPath);
+            if (!folderName) {
+                console.log('Could not extract folder name from report path:', reportPath);
+                stepsSection.style.display = 'none';
+                originalTaskSection.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/test-case/${folderName}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                if (data.error) {
+                    console.log('Error loading test case:', data.error);
+                    stepsSection.style.display = 'none';
+                    originalTaskSection.style.display = 'none';
+                    return;
+                }
+
+                // Display original task steps or prompt string
+                const originalTaskSteps = data.original_task_steps;
+                const originalPromptString = data.original_prompt_string;
+                
+                if (originalTaskSteps && originalTaskSteps.length > 0) {
+                    // Display task steps
+                    let html = '';
+                    originalTaskSteps.forEach((step) => {
+                        html += `
+                            <div class="step-item">
+                                <h3>Step ${step.step_number}</h3>
+                                <div class="step-field">
+                                    <strong>Action:</strong>
+                                    <div class="step-field-content">${escapeHtml(step.step_action)}</div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    originalTaskContent.innerHTML = html;
+                    originalTaskSection.style.display = 'block';
+                } else if (originalPromptString) {
+                    // Display prompt string
+                    let html = `
+                        <div class="step-item">
+                            <h3>Original Prompt</h3>
+                            <div class="step-field">
+                                <strong>Prompt:</strong>
+                                <div class="step-field-content">${escapeHtml(originalPromptString)}</div>
+                            </div>
+                        </div>
+                    `;
+                    originalTaskContent.innerHTML = html;
+                    originalTaskSection.style.display = 'block';
+                } else {
+                    originalTaskContent.innerHTML = '<p style="color: #666; padding: 20px;">No original task steps or prompt available.</p>';
+                    originalTaskSection.style.display = 'block';
+                }
+
+                // Display action steps (steps taken) with their prompts and goals
+                const actionSteps = data.action_steps || [];
+                if (actionSteps.length === 0) {
+                    stepsContent.innerHTML = '<p style="color: #666; padding: 20px;">No action steps available.</p>';
+                    stepsSection.style.display = 'block';
+                    return;
+                }
+
+                let html = '';
+                actionSteps.forEach((step, index) => {
+                    const actions = Array.isArray(step.action) ? step.action : [step.action || 'unknown'];
+                    const actionsHtml = actions.map(action => 
+                        `<span class="action-list">${action}</span>`
+                    ).join(' ');
+                    
+                    html += `
+                        <div class="step-item">
+                            <h3>Step ${step.step_number || (index + 1)}</h3>
+                            <div class="step-field">
+                                <strong>Actions Performed:</strong>
+                                <div class="step-field-content">${actionsHtml || 'No actions recorded'}</div>
+                            </div>
+                            ${step.model_evaluation ? `
+                            <div class="step-field">
+                                <strong>Model Evaluation / Prompt:</strong>
+                                <div class="step-field-content">${escapeHtml(step.model_evaluation)}</div>
+                            </div>
+                            ` : ''}
+                            ${step.next_goal ? `
+                            <div class="step-field">
+                                <strong>Next Goal:</strong>
+                                <div class="step-field-content">${escapeHtml(step.next_goal)}</div>
+                            </div>
+                            ` : ''}
+                            ${step.timestamp ? `
+                            <div class="step-field">
+                                <strong>Timestamp:</strong>
+                                <div class="step-field-content">${step.timestamp}</div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+
+                stepsContent.innerHTML = html;
+                stepsSection.style.display = 'block';
+            } catch (error) {
+                console.error('Error loading step prompts and goals:', error);
+                stepsSection.style.display = 'none';
+                originalTaskSection.style.display = 'none';
+            }
+        }
+
+        // Helper function to escape HTML
+        function sanitizeId(text) {
+            // Sanitize text for use in CSS selectors and HTML IDs
+            // Replace spaces and special characters with underscores
+            if (!text) return '';
+            return String(text).replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateTestCaseNameDisplay(testCaseName) {
+            const displayEl = document.getElementById('testCaseNameDisplay');
+            if (displayEl) {
+                if (testCaseName) {
+                    displayEl.textContent = `Test Case: ${testCaseName}`;
+                    displayEl.style.display = 'block';
+                    document.title = `Test Case Evaluation Tool - ${testCaseName}`;
+                } else {
+                    displayEl.style.display = 'none';
+                    document.title = 'Test Case Evaluation Tool';
+                }
+            }
+        }
+
+        function loadReportFromFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                showMessage('Please select a report file first.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    currentReport = data;
+                    reportPath = file.name;
+                    
+                    // Update test case name display
+                    const testCaseName = data?.test_case_name || file.name.replace('.json', '');
+                    updateTestCaseNameDisplay(testCaseName);
+                    
+                    await initializeEvaluation(data);
+                    showMessage('Report loaded successfully!', 'success');
+                } catch (error) {
+                    showMessage('Error parsing JSON: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        async function refreshReportList() {
+            try {
+                console.log('Refreshing report list...');
+                const response = await fetch('/api/test-case-reports');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const reports = await response.json();
+                availableReports = reports || [];
+                
+                // Populate dropdown
+                const selector = document.getElementById('reportSelector');
+                if (selector) {
+                    // Clear existing options except the first one
+                    while (selector.options.length > 1) {
+                        selector.remove(1);
+                    }
+                    
+                    if (availableReports.length === 0) {
+                        const option = document.createElement('option');
+                        option.value = '';
+                        option.textContent = 'No reports available';
+                        selector.appendChild(option);
+                    } else {
+                        availableReports.forEach((report, index) => {
+                            const option = document.createElement('option');
+                            option.value = index;
+                            // Extract folder name from filename (e.g., "20251102_154359/report.json" -> "20251102_154359")
+                            const folderName = report.filename ? report.filename.split('/')[0] : `Report ${index + 1}`;
+                            // Get test case name from report data, fallback to folder name
+                            const testCaseName = report.data?.test_case_name || folderName;
+                            const goalStatus = report.data?.goal_completed ? '✅' : '❌';
+                            const bugCount = (report.data?.deduplicated_bugs?.length || 0) + 
+                                           (report.data?.compiled_bugs?.length || 0) + 
+                                           (report.data?.visual_bugs?.length || 0);
+                            const accessibilityCount = report.data?.deduplicated_accessibility_issues?.length || 0;
+                            option.textContent = `${testCaseName} (${folderName}) - ${goalStatus} - ${bugCount} bug(s), ${accessibilityCount} a11y issue(s)`;
+                            selector.appendChild(option);
+                        });
+                    }
+                }
+                
+                showMessage(`Found ${availableReports.length} report(s)`, 'success');
+            } catch (error) {
+                console.error('Error refreshing report list:', error);
+                showMessage('Error refreshing report list: ' + error.message, 'error');
+            }
+        }
+
+        async function loadSelectedReport() {
+            const selector = document.getElementById('reportSelector');
+            const selectedIndex = selector ? parseInt(selector.value) : -1;
+            
+            if (selectedIndex < 0 || selectedIndex >= availableReports.length) {
+                return;
+            }
+            
+            await loadReportByIndex(selectedIndex);
+        }
+
+        async function loadReportByIndex(index) {
+            if (index < 0 || index >= availableReports.length) {
+                showMessage('Invalid report index', 'error');
+                return;
+            }
+            
+            const selectedReport = availableReports[index];
+            await loadReportData(selectedReport);
+        }
+
+        async function loadReportFromAPI() {
+            try {
+                console.log('Loading reports from API...');
+                const response = await fetch('/api/test-case-reports');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const reports = await response.json();
+                availableReports = reports || [];
+                
+                // Populate dropdown
+                await refreshReportList();
+                
+                if (availableReports.length === 0) {
+                    showMessage('No reports found. Please load a report file manually.', 'error');
+                    return;
+                }
+                
+                // Load the most recent report by default
+                await loadReportData(availableReports[0]);
+            } catch (error) {
+                console.error('Error loading reports from API:', error);
+                showMessage('Error loading reports from API: ' + error.message, 'error');
+            }
+        }
+
+        async function loadReportData(report) {
+            try {
+                if (!report || !report.data) {
+                    console.error('Invalid report structure:', report);
+                    showMessage('Invalid report format. Check console for details.', 'error');
+                    return;
+                }
+                
+                const latestReport = report;
+                console.log('Loading report:', latestReport.filename);
+                
+                // Validate report has required fields
+                if (typeof latestReport.data.goal_completed === 'undefined') {
+                    console.warn('Report missing goal_completed field, defaulting to false');
+                    latestReport.data.goal_completed = false;
+                }
+                // Debug: Log the raw data before any modifications
+                console.log('Raw report data from API:', latestReport.data);
+                console.log('deduplicated_bugs exists?', latestReport.data.hasOwnProperty('deduplicated_bugs'));
+                console.log('deduplicated_bugs value:', latestReport.data.deduplicated_bugs);
+                console.log('deduplicated_bugs type:', typeof latestReport.data.deduplicated_bugs);
+                console.log('deduplicated_bugs is array?', Array.isArray(latestReport.data.deduplicated_bugs));
+                
+                // Ensure required fields exist (backward compatibility)
+                // Only initialize if the field doesn't exist at all (not if it's already an empty array)
+                if (!latestReport.data.hasOwnProperty('compiled_bugs') && !latestReport.data.hasOwnProperty('deduplicated_bugs')) {
+                    console.log('No bugs found, initializing compiled_bugs to empty array');
+                    latestReport.data.compiled_bugs = [];
+                }
+                if (!latestReport.data.hasOwnProperty('deduplicated_bugs')) {
+                    console.log('deduplicated_bugs does not exist, initializing to empty array');
+                    latestReport.data.deduplicated_bugs = [];
+                } else {
+                    console.log('deduplicated_bugs already exists with value:', latestReport.data.deduplicated_bugs);
+                }
+                if (!latestReport.data.hasOwnProperty('visual_bugs')) {
+                    latestReport.data.visual_bugs = [];
+                }
+                if (!latestReport.data.hasOwnProperty('deduplicated_accessibility_issues')) {
+                    latestReport.data.deduplicated_accessibility_issues = [];
+                }
+                
+                currentReport = latestReport.data;
+                reportPath = latestReport.filename || 'unknown';
+                console.log('Initializing evaluation with report. Deduplicated bugs:', currentReport.deduplicated_bugs);
+                console.log('Deduplicated bugs length:', currentReport.deduplicated_bugs ? currentReport.deduplicated_bugs.length : 0);
+                console.log('Report keys:', Object.keys(currentReport));
+                
+                // Update dropdown to reflect current selection
+                const selector = document.getElementById('reportSelector');
+                if (selector) {
+                    const index = availableReports.findIndex(r => r.filename === latestReport.filename);
+                    if (index >= 0) {
+                        selector.value = index;
+                    }
+                }
+                
+                // Update page title and header with test case name
+                const testCaseName = latestReport.data?.test_case_name || latestReport.filename.split('/')[0];
+                updateTestCaseNameDisplay(testCaseName);
+                
+                await initializeEvaluation(latestReport.data);
+                showMessage(`Report loaded: ${testCaseName}`, 'success');
+            } catch (error) {
+                console.error('Error loading report data:', error);
+                console.error('Stack trace:', error.stack);
+                showMessage('Error loading report: ' + error.message + ' (Check browser console for details)', 'error');
+            }
+        }
+
+        async function initializeEvaluation(report) {
+            try {
+                if (!report) {
+                    throw new Error('Report data is null or undefined');
+                }
+
+                // Debug: Log what we received
+                console.log('initializeEvaluation called with report:', report);
+                console.log('Report deduplicated_bugs:', report.deduplicated_bugs);
+                console.log('Report has deduplicated_bugs?', !!report.deduplicated_bugs);
+                console.log('Is array?', Array.isArray(report.deduplicated_bugs));
+                console.log('Length:', report.deduplicated_bugs ? report.deduplicated_bugs.length : 0);
+
+                // Load video and step prompts if we have a report path
+                if (reportPath) {
+                    await loadVideo(reportPath);
+                    await loadStepPromptsAndGoals(reportPath);
+                }
+
+                // Create evaluation template
+                // Check if this is an existing evaluation (has bug_evaluations) or a new report
+                const isExistingEvaluation = report.bug_evaluations !== undefined && Array.isArray(report.bug_evaluations);
+                const goalCompleted = report.goal_completed === true || report.goal_completion_predicted === true || report.goal_completion_predicted === 'true';
+                const testCaseName = report.test_case_name || reportPath.split('/')[0];
+                
+                // Load existing bugs_missed if available (from evaluation.json), otherwise default to 0
+                const existingBugsMissed = (report.bugs_missed !== undefined && report.bugs_missed !== null) ? report.bugs_missed : 0;
+                // Load existing main_bug_identified if available, otherwise default to false
+                const existingMainBugIdentified = (report.main_bug_identified !== undefined && report.main_bug_identified !== null) ? report.main_bug_identified : false;
+                
+                currentEvaluation = {
+                    test_case_name: testCaseName,
+                    test_case_report_path: reportPath,
+                    reviewer_name: report.reviewer_name || '',
+                    review_date: report.review_date || new Date().toISOString(),
+                    goal_completion_ground_truth: report.goal_completion_ground_truth !== undefined ? report.goal_completion_ground_truth : goalCompleted,
+                    goal_completion_predicted: goalCompleted,
+                    main_bug_identified: existingMainBugIdentified,
+                    bugs_missed: existingBugsMissed,
+                    bug_evaluations: isExistingEvaluation ? report.bug_evaluations : [],
+                    accessibility_issue_evaluations: isExistingEvaluation && report.accessibility_issue_evaluations ? report.accessibility_issue_evaluations : [],
+                    metrics: report.metrics || {}
+                };
+                
+                // Initialize bugs missed input field
+                const bugsMissedInput = document.getElementById('bugsMissedInput');
+                if (bugsMissedInput) {
+                    bugsMissedInput.value = existingBugsMissed;
+                    // Add event listener to update evaluation when changed
+                    bugsMissedInput.onchange = function() {
+                        if (currentEvaluation) {
+                            currentEvaluation.bugs_missed = parseInt(this.value) || 0;
+                        }
+                    };
+                }
+                
+                // Initialize main bug identified checkbox
+                const mainBugIdentifiedCheckbox = document.getElementById('mainBugIdentified');
+                if (mainBugIdentifiedCheckbox) {
+                    mainBugIdentifiedCheckbox.checked = existingMainBugIdentified;
+                    // Add event listener to update evaluation when changed
+                    mainBugIdentifiedCheckbox.onchange = function() {
+                        if (currentEvaluation) {
+                            currentEvaluation.main_bug_identified = this.checked;
+                        }
+                    };
+                }
+
+                // Set goal prediction
+                const goalPredictionEl = document.getElementById('agentGoalPrediction');
+                if (goalPredictionEl) {
+                    goalPredictionEl.textContent = goalCompleted ? '✅ Completed' : '❌ Not Completed';
+                    goalPredictionEl.className = 'goal-status ' + (goalCompleted ? 'true' : 'false');
+                }
+                
+                // Set execution summary
+                const summaryEl = document.getElementById('executionSummary');
+                if (summaryEl) {
+                    summaryEl.textContent = report.execution_summary || 'No summary available.';
+                }
+
+                // Set execution metrics
+                const executionTimeEl = document.getElementById('executionTime');
+                if (executionTimeEl && report.metadata) {
+                    const timeSeconds = report.metadata.total_execution_time_seconds;
+                    const timeMinutes = report.metadata.total_execution_time_minutes;
+                    if (timeSeconds !== undefined) {
+                        executionTimeEl.textContent = `${timeMinutes ? timeMinutes.toFixed(2) + ' minutes' : ''} (${timeSeconds.toFixed(2)} seconds)`;
+                    } else {
+                        executionTimeEl.textContent = 'Not available';
+                    }
+                }
+
+                const totalActionStepsEl = document.getElementById('totalActionSteps');
+                if (totalActionStepsEl) {
+                    totalActionStepsEl.textContent = report.total_action_steps || 0;
+                }
+
+                // Set token usage if available
+                const tokenUsageSection = document.getElementById('tokenUsageSection');
+                if (tokenUsageSection && report.metadata && report.metadata.agent_token_usage) {
+                    const totalTokens = report.metadata.total_tokens_all_agents || 0;
+                    const promptTokens = report.metadata.total_prompt_tokens || 0;
+                    const completionTokens = report.metadata.total_completion_tokens || 0;
+                    
+                    if (totalTokens > 0) {
+                        document.getElementById('totalTokens').textContent = totalTokens.toLocaleString();
+                        document.getElementById('promptTokens').textContent = promptTokens.toLocaleString();
+                        document.getElementById('completionTokens').textContent = completionTokens.toLocaleString();
+                        
+                        // Build agent breakdown
+                        const breakdownDiv = document.getElementById('agentTokenBreakdown');
+                        if (breakdownDiv && report.metadata.agent_token_usage) {
+                            let breakdownHtml = '<strong>By Agent:</strong><ul style="margin-top: 5px; margin-left: 15px;">';
+                            for (const [agentName, usage] of Object.entries(report.metadata.agent_token_usage)) {
+                                const agentTokens = usage.total_tokens || 0;
+                                if (agentTokens > 0) {
+                                    breakdownHtml += `<li>${agentName}: ${agentTokens.toLocaleString()} tokens</li>`;
+                                }
+                            }
+                            breakdownHtml += '</ul>';
+                            breakdownDiv.innerHTML = breakdownHtml;
+                        }
+                        
+                        tokenUsageSection.style.display = 'block';
+                    }
+                }
+
+                // Set default goal assessment - convert boolean to string for value matching
+                const goalValue = goalCompleted ? 'true' : 'false';
+                const goalRadio = document.querySelector(`input[name="goalCompletion"][value="${goalValue}"]`);
+                if (goalRadio) {
+                    goalRadio.checked = true;
+                } else {
+                    // Fallback: try to find the first radio button and set it
+                    const firstRadio = document.querySelector('input[name="goalCompletion"]');
+                    if (firstRadio) {
+                        firstRadio.checked = true;
+                    }
+                }
+
+                // Initialize bug evaluations
+                initializeBugEvaluations(report);
+                
+                // Initialize accessibility evaluations
+                initializeAccessibilityEvaluations(report);
+
+                // Ensure sections are visible
+                const bugSection = document.getElementById('bugSection');
+                const accessibilitySection = document.getElementById('accessibilitySection');
+                
+                if (bugSection) {
+                    bugSection.style.display = 'block';
+                }
+                
+                if (accessibilitySection) {
+                    accessibilitySection.style.display = 'block';
+                }
+
+                // Show content
+                const contentArea = document.getElementById('contentArea');
+                if (contentArea) {
+                    contentArea.style.display = 'block';
+                }
+                const calculateBtn = document.getElementById('calculateBtn');
+                if (calculateBtn) {
+                    calculateBtn.style.display = 'inline-block';
+                }
+                const saveBtn = document.getElementById('saveBtn');
+                if (saveBtn) {
+                    saveBtn.style.display = 'inline-block';
+                }
+            } catch (error) {
+                console.error('Error initializing evaluation:', error);
+                showMessage('Error initializing evaluation: ' + error.message, 'error');
+            }
+        }
+
+        function initializeBugEvaluations(report) {
+            try {
+                const container = document.getElementById('bugEvaluations');
+                if (!container) {
+                    console.error('bugEvaluations container not found');
+                    return;
+                }
+                container.innerHTML = '';
+                
+                if (!currentEvaluation) {
+                    console.error('currentEvaluation is not initialized');
+                    return;
+                }
+                
+                currentEvaluation.bug_evaluations = [];
+
+                // Debug: log what we have in the report
+                console.log('Report bug data:', {
+                    hasDeduplicatedBugs: !!report.deduplicated_bugs,
+                    deduplicatedBugsType: typeof report.deduplicated_bugs,
+                    deduplicatedBugsIsArray: Array.isArray(report.deduplicated_bugs),
+                    deduplicatedBugsLength: report.deduplicated_bugs ? report.deduplicated_bugs.length : 0,
+                    hasCompiledBugs: !!report.compiled_bugs,
+                    compiledBugsLength: report.compiled_bugs ? report.compiled_bugs.length : 0,
+                    hasVisualBugs: !!report.visual_bugs,
+                    visualBugsLength: report.visual_bugs ? report.visual_bugs.length : 0
+                });
+
+                // Load all bug types: deduplicated bugs, compiled bugs, and visual bugs
+                
+                // 1. Deduplicated bugs (new format)
+                if (report.deduplicated_bugs && Array.isArray(report.deduplicated_bugs) && report.deduplicated_bugs.length > 0) {
+                    console.log(`Loading ${report.deduplicated_bugs.length} deduplicated bug groups`);
+                    report.deduplicated_bugs.forEach((deduplicatedBug, idx) => {
+                        try {
+                            console.log(`Processing deduplicated bug ${idx}:`, deduplicatedBug.bug_category);
+                            const bugEval = createDeduplicatedBugEvaluationItem(deduplicatedBug, idx);
+                            if (bugEval && bugEval.element) {
+                                container.appendChild(bugEval.element);
+                                currentEvaluation.bug_evaluations.push(bugEval.data);
+                                console.log(`Successfully added deduplicated bug ${idx} to evaluation`);
+                            } else {
+                                console.error(`Bug evaluation item ${idx} is invalid:`, bugEval);
+                            }
+                        } catch (error) {
+                            console.error(`Error creating deduplicated bug evaluation item ${idx}:`, error);
+                            console.error('Error stack:', error.stack);
+                        }
+                    });
+                }
+
+                // 2. Compiled bugs (regular bugs from bug reporting tool)
+                if (report.compiled_bugs && Array.isArray(report.compiled_bugs) && report.compiled_bugs.length > 0) {
+                    console.log(`Loading ${report.compiled_bugs.length} compiled bugs`);
+                    report.compiled_bugs.forEach((bug, idx) => {
+                        try {
+                            const bugEval = createBugEvaluationItem(bug, 'regular', idx);
+                            container.appendChild(bugEval.element);
+                            currentEvaluation.bug_evaluations.push(bugEval.data);
+                            console.log(`Successfully added compiled bug ${idx} to evaluation`);
+                        } catch (error) {
+                            console.error(`Error creating bug evaluation item ${idx}:`, error);
+                        }
+                    });
+                }
+
+                // 3. Visual bugs
+                if (report.visual_bugs && Array.isArray(report.visual_bugs) && report.visual_bugs.length > 0) {
+                    console.log(`Loading ${report.visual_bugs.length} visual bugs`);
+                    report.visual_bugs.forEach((bug, idx) => {
+                        try {
+                            const bugEval = createBugEvaluationItem(bug, 'visual', idx);
+                            container.appendChild(bugEval.element);
+                            currentEvaluation.bug_evaluations.push(bugEval.data);
+                            console.log(`Successfully added visual bug ${idx} to evaluation`);
+                        } catch (error) {
+                            console.error(`Error creating visual bug evaluation item ${idx}:`, error);
+                        }
+                    });
+                }
+
+                console.log(`Total bugs added to evaluation: ${currentEvaluation.bug_evaluations.length}`);
+                console.log('Final bug_evaluations array:', currentEvaluation.bug_evaluations);
+                
+                if (currentEvaluation.bug_evaluations.length === 0) {
+                    console.warn('No bugs were added to evaluation. Container innerHTML will be set to empty message.');
+                    container.innerHTML = '<p style="color: #666; padding: 20px;">No bugs to evaluate.</p>';
+                } else {
+                    console.log('Bugs successfully loaded and displayed.');
+                }
+            } catch (error) {
+                console.error('Error initializing bug evaluations:', error);
+                const container = document.getElementById('bugEvaluations');
+                if (container) {
+                    container.innerHTML = '<p style="color: red; padding: 20px;">Error loading bug evaluations: ' + error.message + '</p>';
+                }
+            }
+        }
+
+        function createBugEvaluationItem(bug, bugType, idx) {
+            const div = document.createElement('div');
+            div.className = 'bug-item';
+            div.id = `bug_${bugType}_${idx}`;
+
+            const bugId = `${bugType}_${idx}`;
+            const screenshotPath = bug.screenshot_path || (bugType === 'visual' ? bug.screenshot_path : '');
+
+            // Determine agent source badge
+            let agentBadge = '';
+            if (bugType === 'regular') {
+                agentBadge = '<span class="agent-badge agent-badge-web" title="Reported by Web Agent during execution">🔵 Web Agent</span>';
+            } else if (bugType === 'visual') {
+                agentBadge = '<span class="agent-badge agent-badge-vision" title="Detected by Vision Agent from screenshot analysis">👁️ Vision Agent</span>';
+            }
+
+            div.innerHTML = `
+                <div class="bug-header">
+                    <div class="bug-info">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">${bugType === 'visual' ? bug.name : 'Bug #' + (idx + 1)}</h3>
+                            ${agentBadge}
+                        </div>
+                        <p><strong>Description:</strong> ${bug.bug_description || bug.description || 'N/A'}</p>
+                        <p><strong>Severity:</strong> ${bug.severity} (${getSeverityLabel(bug.severity)})</p>
+                        ${bugType === 'regular' && bug.steps_to_reproduce ? 
+                            `<p><strong>Steps to Reproduce:</strong> ${bug.steps_to_reproduce}</p>` : ''}
+                    </div>
+                    ${screenshotPath ? `<img src="${getImageUrl(screenshotPath)}" class="bug-screenshot" alt="Bug screenshot">` : ''}
+                </div>
+                <div class="evaluation-controls">
+                    <div class="control-group">
+                        <label>Valid Bug?</label>
+                        <label><input type="checkbox" data-bug-id="${bugId}" data-field="is_valid_bug"> Yes, this is a valid bug</label>
+                    </div>
+                    <div class="control-group">
+                        <label>Severity Accuracy</label>
+                        <label><input type="radio" name="severity_${bugId}" value="correct" data-bug-id="${bugId}" checked> Correct</label>
+                        <label><input type="radio" name="severity_${bugId}" value="incorrect" data-bug-id="${bugId}"> Incorrect</label>
+                        <select id="severity_discrepancy_${bugId}" style="margin-top: 10px; display:none;">
+                            <option value="">Select discrepancy</option>
+                            <option value="1">1 level off</option>
+                            <option value="2">2 levels off</option>
+                            <option value="3">3+ levels off</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Was this bug duplicated?</label>
+                        <label><input type="checkbox" data-bug-id="${bugId}" data-field="was_duplicated"> Yes, this bug was a duplicate</label>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Check this if this bug was already reported elsewhere (duplicate of another bug)</p>
+                    </div>
+                    <div class="control-group">
+                        <label>Notes</label>
+                        <textarea data-bug-id="${bugId}" data-field="notes" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners
+            const severityRadios = div.querySelectorAll(`input[name="severity_${bugId}"]`);
+            severityRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const discrepancySelect = div.querySelector(`#severity_discrepancy_${bugId}`);
+                    if (discrepancySelect) {
+                        discrepancySelect.style.display = this.value === 'incorrect' ? 'block' : 'none';
+                    }
+                    updateBugEvaluation(bugId, 'correct_severity', this.value === 'correct');
+                });
+            });
+
+            div.querySelectorAll('input, textarea').forEach(input => {
+                if (input.dataset.bugId && input.dataset.field) {
+                    input.addEventListener('change', function() {
+                        updateBugEvaluation(this.dataset.bugId, this.dataset.field, 
+                            this.type === 'checkbox' ? this.checked : this.value);
+                    });
+                }
+            });
+
+            const discrepancySelect = div.querySelector(`#severity_discrepancy_${bugId}`);
+            if (discrepancySelect) {
+                discrepancySelect.addEventListener('change', function() {
+                    updateBugEvaluation(bugId, 'severity_discrepancy', this.value ? parseInt(this.value) : null);
+                });
+            } else {
+                console.warn(`Could not find severity discrepancy select for bug ${bugId}`);
+            }
+
+            return {
+                element: div,
+                data: {
+                    bug_id: bugId,
+                    bug_type: bugType,
+                    is_valid_bug: false,
+                    correct_severity: true,
+                    severity_discrepancy: null,
+                    was_duplicated: false,  // Only applicable to regular and visual bugs
+                    notes: ''
+                }
+            };
+        }
+
+        function createDeduplicatedBugEvaluationItem(deduplicatedBug, idx) {
+            const div = document.createElement('div');
+            div.className = 'bug-item';
+            div.id = `bug_deduplicated_${idx}`;
+
+            // Sanitize bug_category for use in IDs and selectors
+            const sanitizedCategory = sanitizeId(deduplicatedBug.bug_category);
+            const bugId = `deduplicated_${idx}_${sanitizedCategory}`;
+
+            let occurrencesHtml = '';
+            if (deduplicatedBug.occurrences && deduplicatedBug.occurrences.length > 0) {
+                occurrencesHtml = '<h4>Occurrences:</h4>';
+                deduplicatedBug.occurrences.forEach((occ, occIdx) => {
+                    occurrencesHtml += `
+                        <div class="occurrence-item" style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px;">
+                            <p><strong>Step:</strong> ${occ.step_number_where_bug_occured}</p>
+                            <p><strong>Description:</strong> ${escapeHtml(occ.bug_description || 'N/A')}</p>
+                            <p><strong>Expected Outcome:</strong> ${escapeHtml(occ.expected_outcome || 'N/A')}</p>
+                            <p><strong>Actual Outcome:</strong> ${escapeHtml(occ.actual_outcome || 'N/A')}</p>
+                            ${occ.steps_to_reproduce ? `<p><strong>Steps to Reproduce:</strong> ${escapeHtml(occ.steps_to_reproduce)}</p>` : ''}
+                            ${occ.screenshot_path ? `<img src="${getImageUrl(occ.screenshot_path)}" class="occurrence-screenshot" alt="Bug occurrence screenshot" style="max-width: 400px; margin-top: 10px;">` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            div.innerHTML = `
+                <div class="bug-header">
+                    <div class="bug-info">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">${escapeHtml(deduplicatedBug.bug_category)}</h3>
+                            <span class="agent-badge agent-badge-deduplicated" title="Deduplicated bug group - may contain bugs from both Web and Vision agents">🔄 Deduplicated</span>
+                        </div>
+                        <p><strong>Description:</strong> ${escapeHtml(deduplicatedBug.description || 'N/A')}</p>
+                        <p><strong>Severity:</strong> ${deduplicatedBug.severity} (${getSeverityLabel(deduplicatedBug.severity)})</p>
+                        <p><strong>Total Occurrences:</strong> ${deduplicatedBug.total_occurrences || deduplicatedBug.occurrences?.length || 0}</p>
+                        ${occurrencesHtml}
+                    </div>
+                </div>
+                <div class="evaluation-controls">
+                    <div class="control-group">
+                        <label>Valid Bug?</label>
+                        <label><input type="checkbox" data-bug-id="${bugId}" data-field="is_valid_bug"> Yes, this is a valid bug</label>
+                    </div>
+                    <div class="control-group">
+                        <label>Severity Accuracy</label>
+                        <label><input type="radio" name="severity_${bugId}" value="correct" data-bug-id="${bugId}" checked> Correct</label>
+                        <label><input type="radio" name="severity_${bugId}" value="incorrect" data-bug-id="${bugId}"> Incorrect</label>
+                        <select id="severity_discrepancy_${bugId}" style="margin-top: 10px; display:none;">
+                            <option value="">Select discrepancy</option>
+                            <option value="1">1 level off</option>
+                            <option value="2">2 levels off</option>
+                            <option value="3">3+ levels off</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Notes</label>
+                        <textarea data-bug-id="${bugId}" data-field="notes" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners
+            const severityRadios = div.querySelectorAll(`input[name="severity_${bugId}"]`);
+            severityRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const discrepancySelect = div.querySelector(`#severity_discrepancy_${bugId}`);
+                    if (discrepancySelect) {
+                        discrepancySelect.style.display = this.value === 'incorrect' ? 'block' : 'none';
+                    }
+                    updateBugEvaluation(bugId, 'correct_severity', this.value === 'correct');
+                });
+            });
+
+            div.querySelectorAll('input, textarea').forEach(input => {
+                if (input.dataset.bugId && input.dataset.field) {
+                    input.addEventListener('change', function() {
+                        updateBugEvaluation(this.dataset.bugId, this.dataset.field, 
+                            this.type === 'checkbox' ? this.checked : this.value);
+                    });
+                }
+            });
+
+            const discrepancySelect = div.querySelector(`#severity_discrepancy_${bugId}`);
+            if (discrepancySelect) {
+                discrepancySelect.addEventListener('change', function() {
+                    updateBugEvaluation(bugId, 'severity_discrepancy', this.value ? parseInt(this.value) : null);
+                });
+            } else {
+                console.warn(`Could not find severity discrepancy select for bug ${bugId}`);
+            }
+
+            return {
+                element: div,
+                data: {
+                    bug_id: bugId,
+                    bug_type: 'deduplicated',
+                    is_valid_bug: false,
+                    correct_severity: true,
+                    severity_discrepancy: null,
+                    was_duplicated: null,  // Not applicable for deduplicated bugs
+                    notes: ''
+                }
+            };
+        }
+
+        function initializeAccessibilityEvaluations(report) {
+            try {
+                const container = document.getElementById('accessibilityEvaluations');
+                if (!container) {
+                    console.error('accessibilityEvaluations container not found');
+                    return;
+                }
+                container.innerHTML = '';
+                
+                if (!currentEvaluation) {
+                    console.error('currentEvaluation is not initialized');
+                    return;
+                }
+                
+                currentEvaluation.accessibility_issue_evaluations = [];
+
+                if (report.deduplicated_accessibility_issues && Array.isArray(report.deduplicated_accessibility_issues) && report.deduplicated_accessibility_issues.length > 0) {
+                    console.log(`Loading ${report.deduplicated_accessibility_issues.length} accessibility issue groups`);
+                    report.deduplicated_accessibility_issues.forEach((issue, idx) => {
+                        try {
+                            const issueEval = createAccessibilityEvaluationItem(issue, idx);
+                            container.appendChild(issueEval.element);
+                            currentEvaluation.accessibility_issue_evaluations.push(issueEval.data);
+                        } catch (error) {
+                            console.error(`Error creating accessibility evaluation item ${idx}:`, error);
+                        }
+                    });
+                } else {
+                    container.innerHTML = '<p style="color: #666; padding: 20px;">No accessibility issues to evaluate.</p>';
+                }
+            } catch (error) {
+                console.error('Error initializing accessibility evaluations:', error);
+                const container = document.getElementById('accessibilityEvaluations');
+                if (container) {
+                    container.innerHTML = '<p style="color: red; padding: 20px;">Error loading accessibility evaluations: ' + error.message + '</p>';
+                }
+            }
+        }
+
+        function createAccessibilityEvaluationItem(issue, idx) {
+            const div = document.createElement('div');
+            div.className = 'accessibility-item';
+            div.id = `accessibility_${idx}`;
+
+            // Sanitize issue_category for use in IDs and selectors
+            const sanitizedCategory = sanitizeId(issue.issue_category);
+            const issueId = `accessibility_${idx}_${sanitizedCategory}`;
+
+            let occurrencesHtml = '';
+            if (issue.occurrences && issue.occurrences.length > 0) {
+                occurrencesHtml = '<h4>Occurrences:</h4>';
+                issue.occurrences.forEach((occ, occIdx) => {
+                    occurrencesHtml += `
+                        <div class="occurrence-item">
+                            <p><strong>Location:</strong> ${occ.element_location}</p>
+                            <p><strong>Step:</strong> ${occ.step_number}</p>
+                            <p><strong>Recommendation:</strong> ${occ.recommendation}</p>
+                            ${occ.screenshot_path ? `<img src="${getImageUrl(occ.screenshot_path)}" class="occurrence-screenshot" alt="Occurrence screenshot">` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            div.innerHTML = `
+                <div class="issue-header">
+                    <div class="issue-info">
+                        <h3>${issue.issue_category}</h3>
+                        <p><strong>Description:</strong> ${issue.description}</p>
+                        <p><strong>WCAG Criterion:</strong> ${issue.wcag_criterion} (Level ${issue.wcag_level})</p>
+                        <p><strong>Severity:</strong> ${issue.severity} (${getSeverityLabel(issue.severity)})</p>
+                        <p><strong>Total Occurrences:</strong> ${issue.total_occurrences || issue.occurrences?.length || 0}</p>
+                        ${occurrencesHtml}
+                    </div>
+                </div>
+                <div class="evaluation-controls">
+                    <div class="control-group">
+                        <label>Valid Issue?</label>
+                        <label><input type="checkbox" data-issue-id="${issueId}" data-field="is_valid_issue"> Yes, this is a valid accessibility issue</label>
+                    </div>
+                    <div class="control-group">
+                        <label>Severity Accuracy</label>
+                        <label><input type="radio" name="severity_acc_${issueId}" value="correct" data-issue-id="${issueId}" checked> Correct</label>
+                        <label><input type="radio" name="severity_acc_${issueId}" value="incorrect" data-issue-id="${issueId}"> Incorrect</label>
+                        <select id="severity_discrepancy_acc_${issueId}" style="margin-top: 10px; display:none;">
+                            <option value="">Select discrepancy</option>
+                            <option value="1">1 level off</option>
+                            <option value="2">2 levels off</option>
+                            <option value="3">3+ levels off</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>WCAG Criterion Correct?</label>
+                        <label><input type="radio" name="wcag_criterion_${issueId}" value="correct" data-issue-id="${issueId}" checked> Correct</label>
+                        <label><input type="radio" name="wcag_criterion_${issueId}" value="incorrect" data-issue-id="${issueId}"> Incorrect</label>
+                    </div>
+                    <div class="control-group">
+                        <label>WCAG Level Correct?</label>
+                        <label><input type="radio" name="wcag_level_${issueId}" value="correct" data-issue-id="${issueId}" checked> Correct</label>
+                        <label><input type="radio" name="wcag_level_${issueId}" value="incorrect" data-issue-id="${issueId}"> Incorrect</label>
+                    </div>
+                    <div class="control-group">
+                        <label>Element Location Accurate?</label>
+                        <label><input type="radio" name="element_location_${issueId}" value="correct" data-issue-id="${issueId}" checked> Correct</label>
+                        <label><input type="radio" name="element_location_${issueId}" value="incorrect" data-issue-id="${issueId}"> Incorrect</label>
+                    </div>
+                    <div class="control-group">
+                        <label>Notes</label>
+                        <textarea data-issue-id="${issueId}" data-field="notes" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners
+            div.querySelectorAll('input, textarea').forEach(input => {
+                if (input.dataset.issueId && input.dataset.field) {
+                    input.addEventListener('change', function() {
+                        updateAccessibilityEvaluation(this.dataset.issueId, this.dataset.field, 
+                            this.type === 'checkbox' ? this.checked : this.value);
+                    });
+                }
+            });
+
+            const severityRadios = div.querySelectorAll(`input[name="severity_acc_${issueId}"]`);
+            severityRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const discrepancySelect = div.querySelector(`#severity_discrepancy_acc_${issueId}`);
+                    if (discrepancySelect) {
+                        discrepancySelect.style.display = this.value === 'incorrect' ? 'block' : 'none';
+                    }
+                    updateAccessibilityEvaluation(issueId, 'correct_severity', this.value === 'correct');
+                });
+            });
+
+            ['wcag_criterion', 'wcag_level', 'element_location'].forEach(field => {
+                div.querySelectorAll(`input[name="${field}_${issueId}"]`).forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        updateAccessibilityEvaluation(issueId, `correct_${field}`, this.value === 'correct');
+                    });
+                });
+            });
+
+            const discrepancySelect = div.querySelector(`#severity_discrepancy_acc_${issueId}`);
+            if (discrepancySelect) {
+                discrepancySelect.addEventListener('change', function() {
+                    updateAccessibilityEvaluation(issueId, 'severity_discrepancy', this.value ? parseInt(this.value) : null);
+                });
+            } else {
+                console.warn(`Could not find severity discrepancy select for issue ${issueId}`);
+            }
+
+            return {
+                element: div,
+                data: {
+                    issue_id: issueId,
+                    is_valid_issue: false,
+                    correct_severity: true,
+                    severity_discrepancy: null,
+                    correct_wcag_criterion: true,
+                    correct_wcag_level: true,
+                    correct_element_location: true,
+                    notes: ''
+                }
+            };
+        }
+
+        function updateBugEvaluation(bugId, field, value) {
+            const bugEval = currentEvaluation.bug_evaluations.find(b => b.bug_id === bugId);
+            if (bugEval) {
+                bugEval[field] = value;
+            }
+        }
+
+        function updateAccessibilityEvaluation(issueId, field, value) {
+            const issueEval = currentEvaluation.accessibility_issue_evaluations.find(i => i.issue_id === issueId);
+            if (issueEval) {
+                issueEval[field] = value;
+            }
+        }
+
+        function getSeverityLabel(severity) {
+            const labels = ['', 'Critical', 'Major', 'Moderate', 'Minor', 'Cosmetic'];
+            return labels[severity] || 'Unknown';
+        }
+
+        async function calculateMetrics() {
+            // Update goal completion from radio buttons
+            const goalRadio = document.querySelector('input[name="goalCompletion"]:checked');
+            if (goalRadio) {
+                currentEvaluation.goal_completion_ground_truth = goalRadio.value === 'true';
+            }
+
+            // Update reviewer name
+            currentEvaluation.reviewer_name = document.getElementById('reviewerName').value;
+            currentEvaluation.review_date = new Date().toISOString();
+            
+            // Update main_bug_identified from checkbox
+            const mainBugIdentifiedCheckbox = document.getElementById('mainBugIdentified');
+            if (mainBugIdentifiedCheckbox) {
+                currentEvaluation.main_bug_identified = mainBugIdentifiedCheckbox.checked;
+            }
+            
+            // Update bugs_missed from input field
+            const bugsMissedInput = document.getElementById('bugsMissedInput');
+            if (bugsMissedInput) {
+                currentEvaluation.bugs_missed = parseInt(bugsMissedInput.value) || 0;
+            }
+
+            try {
+                const response = await fetch('/api/calculate-metrics', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(currentEvaluation)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to calculate metrics');
+                }
+
+                const metrics = await response.json();
+                currentEvaluation.metrics = metrics;
+                displayMetrics(metrics);
+                showMessage('Metrics calculated successfully!', 'success');
+            } catch (error) {
+                showMessage('Error calculating metrics: ' + error.message, 'error');
+            }
+        }
+
+        function displayMetrics(metrics) {
+            const container = document.getElementById('metricsDisplay');
+            container.innerHTML = '';
+
+            // Goal completion metrics
+            if (metrics.goal_completion) {
+                const gc = metrics.goal_completion;
+                container.innerHTML += `
+                    <div class="metric-card">
+                        <h4>Goal Completion</h4>
+                        <div class="metric-value">${(gc.accuracy * 100).toFixed(1)}%</div>
+                        <p>Accuracy: ${(gc.accuracy * 100).toFixed(1)}% | Precision: ${(gc.precision * 100).toFixed(1)}% | Recall: ${(gc.recall * 100).toFixed(1)}% | F1: ${(gc.f1_score * 100).toFixed(1)}%</p>
+                        <div class="confusion-matrix">
+                            <table>
+                                <tr><th></th><th>Predicted: Completed</th><th>Predicted: Not Completed</th></tr>
+                                <tr><th>Actual: Completed</th><td class="tp">${gc.confusion_matrix.true_positive}</td><td class="fn">${gc.confusion_matrix.false_negative}</td></tr>
+                                <tr><th>Actual: Not Completed</th><td class="fp">${gc.confusion_matrix.false_positive}</td><td class="tn">${gc.confusion_matrix.true_negative}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Bug reporting metrics
+            if (metrics.bug_reporting) {
+                const br = metrics.bug_reporting;
+                const cm = br.confusion_matrix || {};
+                const falseNegative = cm.false_negative !== null && cm.false_negative !== undefined ? cm.false_negative : 'N/A';
+                const recall = br.recall !== null && br.recall !== undefined ? br.recall : 0.0;
+                const f1Score = br.f1_score !== null && br.f1_score !== undefined ? br.f1_score : 0.0;
+                
+                container.innerHTML += `
+                    <div class="metric-card">
+                        <h4>Bug Reporting (excluding duplicates)</h4>
+                        <div class="metric-value">${(br.precision * 100).toFixed(1)}%</div>
+                        <p><strong>Precision:</strong> ${(br.precision * 100).toFixed(1)}% | <strong>Recall:</strong> ${(recall * 100).toFixed(1)}% | <strong>F1 Score:</strong> ${(f1Score * 100).toFixed(1)}%</p>
+                        <p><strong>Valid Bugs:</strong> ${br.valid_bugs}/${br.total_bugs} | <strong>False Positives:</strong> ${br.false_positives || 0} | <strong>False Negatives:</strong> ${falseNegative}</p>
+                        <p><strong>Severity Accuracy:</strong> ${(br.severity_accuracy * 100).toFixed(1)}% <span style="font-size: 0.9em; color: #666;">(calculated from ${br.valid_bugs_for_severity_check || br.valid_bugs} valid bugs only, false positives excluded)</span></p>
+                        <p><strong>Duplication Rate:</strong> ${br.duplication_rate ? br.duplication_rate.toFixed(1) : '0.0'}% (${br.duplicate_bugs || 0} duplicates out of ${br.total_bugs_including_duplicates || br.total_bugs} total bugs)</p>
+                        ${br.total_bugs_including_duplicates && br.total_bugs_including_duplicates !== br.total_bugs ? 
+                            `<p style="font-size: 0.9em; color: #666;"><em>Note: ${br.total_bugs_including_duplicates - br.total_bugs} duplicate bug(s) excluded from metrics</em></p>` : ''}
+                        <div class="confusion-matrix">
+                            <table>
+                                <tr><th></th><th>Reported</th><th>Not Reported</th></tr>
+                                <tr><th>Valid Bug</th><td class="tp">${cm.true_positive || 0}</td><td class="fn">${falseNegative}</td></tr>
+                                <tr><th>Not a Bug</th><td class="fp">${cm.false_positive || 0}</td><td class="tn">${cm.true_negative !== null && cm.true_negative !== undefined ? cm.true_negative : 'N/A'}</td></tr>
+                            </table>
+                        </div>
+                        ${br.by_type && Object.keys(br.by_type).length > 0 ? 
+                            `<p><strong>By Type:</strong> ${Object.entries(br.by_type).map(([type, data]) => `${type}: ${(data.precision * 100).toFixed(1)}% (${data.valid}/${data.total} valid)`).join(', ')}</p>` : ''}
+                    </div>
+                `;
+            }
+
+            // Accessibility metrics
+            if (metrics.accessibility_issues) {
+                const ai = metrics.accessibility_issues;
+                container.innerHTML += `
+                    <div class="metric-card">
+                        <h4>Accessibility Issues</h4>
+                        <div class="metric-value">${(ai.precision * 100).toFixed(1)}%</div>
+                        <p>Precision: ${(ai.precision * 100).toFixed(1)}% | Valid Issues: ${ai.valid_issues}/${ai.total_issues}</p>
+                        <p>Severity Accuracy: ${(ai.severity_accuracy * 100).toFixed(1)}%</p>
+                        <p>WCAG Criterion Accuracy: ${(ai.wcag_criterion_accuracy * 100).toFixed(1)}%</p>
+                        <p>WCAG Level Accuracy: ${(ai.wcag_level_accuracy * 100).toFixed(1)}%</p>
+                        <p>Element Location Accuracy: ${(ai.element_location_accuracy * 100).toFixed(1)}%</p>
+                    </div>
+                `;
+            }
+
+            // Overall metrics
+            if (metrics.overall) {
+                const ov = metrics.overall;
+                container.innerHTML += `
+                    <div class="metric-card">
+                        <h4>Overall</h4>
+                        <div class="metric-value">${(ov.overall_precision * 100).toFixed(1)}%</div>
+                        <p>Overall Precision: ${(ov.overall_precision * 100).toFixed(1)}%</p>
+                        <p>Total Issues: ${ov.total_issues_reported} | Valid: ${ov.total_valid_issues} | False Positives: ${ov.total_false_positives}</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('metricsSection').style.display = 'block';
+        }
+
+        async function saveEvaluation() {
+            // Update goal completion
+            const goalRadio = document.querySelector('input[name="goalCompletion"]:checked');
+            if (goalRadio) {
+                currentEvaluation.goal_completion_ground_truth = goalRadio.value === 'true';
+            }
+
+            // Update reviewer name
+            currentEvaluation.reviewer_name = document.getElementById('reviewerName').value;
+            
+            // Update main_bug_identified from checkbox
+            const mainBugIdentifiedCheckbox = document.getElementById('mainBugIdentified');
+            if (mainBugIdentifiedCheckbox) {
+                currentEvaluation.main_bug_identified = mainBugIdentifiedCheckbox.checked;
+            }
+            
+            // Update bugs_missed from input field
+            const bugsMissedInput = document.getElementById('bugsMissedInput');
+            if (bugsMissedInput) {
+                currentEvaluation.bugs_missed = parseInt(bugsMissedInput.value) || 0;
+            }
+
+            try {
+                const response = await fetch('/api/save-evaluation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        evaluation: currentEvaluation,
+                        report_path: reportPath
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to save evaluation');
+                }
+
+                const result = await response.json();
+                showMessage(`Evaluation saved successfully to: ${result.path}`, 'success');
+            } catch (error) {
+                showMessage('Error saving evaluation: ' + error.message, 'error');
+            }
+        }
+
+        function showMessage(message, type) {
+            const area = document.getElementById('messageArea');
+            area.innerHTML = `<div class="${type === 'error' ? 'error-message' : 'success-message'}">${message}</div>`;
+            setTimeout(() => {
+                area.innerHTML = '';
+            }, 5000);
+        }
+
+        // Try to load report from API on page load
+        window.addEventListener('load', function() {
+            console.log('Page loaded, attempting to load report from API...');
+            setTimeout(() => {
+                loadReportFromAPI();
+            }, 100); // Small delay to ensure DOM is fully ready
+        });
+        
+        // Also try on DOMContentLoaded as a backup
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM content loaded');
+        });
+    </script>
+</body>
+</html>
+

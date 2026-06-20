@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-13T17:49:10.657412",
+  "total_bugs": 1,
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 0,
+      "major": 0,
+      "moderate": 1,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 1,
+      "bug_description": "Dark Grey Jeans product image is cropped/cut-off - the person's head and upper body are not visible in the product image. Only the lower portion (from approximately the chest/waist down) is shown.",
+      "severity": 3,
+      "expected_outcome": "The product image for Dark Grey Jeans should display the full image showing the complete product without any cropping or cut-off.",
+      "actual_outcome": "The Dark Grey Jeans product image is cut off at the top, showing only from approximately the chest/waist down - the person's head and upper body are missing from the image.",
+      "screenshot_path": null
+    }
+  ]
+}

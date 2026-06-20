@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-03-13T18:47:47.498129",
+  "total_bugs": 3,
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "critical": 0,
+      "major": 3,
+      "moderate": 0,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. With 1 item at $45.00 and shipping of $7.99, the Grand Total should be $52.99, but it displays $152.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should equal Cart Subtotal + Shipping = $45.00 + $7.99 = $52.99",
+      "actual_outcome": "Grand Total shows $152.99, which is $100 more than the correct value",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "After entering quantity '3' in the cart and clicking UPDATE, the quantity field updates to 2 instead of 3. The quantity change is not applied correctly.",
+      "severity": 2,
+      "expected_outcome": "After typing '3' in the quantity field and clicking UPDATE, the quantity should update to 3.",
+      "actual_outcome": "The quantity field shows 2 instead of 3 after clicking UPDATE.",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 4,
+      "bug_description": "Grand Total is incorrectly calculated after updating quantity to 2 items. With Cart Subtotal of $90.00 and Shipping of $7.99, the Grand Total should be $97.99, but it displays $197.99.",
+      "severity": 2,
+      "expected_outcome": "Grand Total should equal Cart Subtotal + Shipping = $90.00 + $7.99 = $97.99",
+      "actual_outcome": "Grand Total displays $197.99 instead of $97.99",
+      "screenshot_path": null
+    }
+  ]
+}

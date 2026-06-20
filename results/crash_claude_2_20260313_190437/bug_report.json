@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-03-13T19:10:18.291400",
+  "total_bugs": 3,
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "critical": 1,
+      "major": 0,
+      "moderate": 0,
+      "minor": 2,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Color option 'Orange' is misspelled as 'Orang' in the tooltip title attribute of the color swatch image",
+      "severity": 4,
+      "expected_outcome": "Color option should be labeled 'Orange'",
+      "actual_outcome": "Color option is labeled 'Orang' (missing letter 'e')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 2,
+      "bug_description": "Color option 'Yellow' is misspelled as 'Yelow' in the tooltip title attribute of the color swatch image",
+      "severity": 4,
+      "expected_outcome": "Color option should be labeled 'Yellow'",
+      "actual_outcome": "Color option is labeled 'Yelow' (missing letter 'l')",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Increasing product quantity triggers a 'crash bug' - A popup overlay appears saying 'You found a crash bug, examine the page for 5 seconds.' when clicking the '+' button to increase quantity to 3",
+      "severity": 1,
+      "expected_outcome": "Clicking the '+' quantity button should increase the product quantity from 1 to 3 without any errors or popups",
+      "actual_outcome": "A dark overlay popup appeared with text 'You found a crash bug, examine the page for 5 seconds.' - the page crashed when the quantity was increased",
+      "screenshot_path": null
+    }
+  ]
+}

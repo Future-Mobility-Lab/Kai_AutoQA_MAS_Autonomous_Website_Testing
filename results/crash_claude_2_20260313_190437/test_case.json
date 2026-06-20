@@ -1,0 +1,225 @@
+{
+  "test_case_name": "crash_claude_2",
+  "timestamp": "20260313_190437",
+  "total_steps": 4,
+  "total_bugs": 6,
+  "total_visual_bugs": 0,
+  "total_action_steps": 9,
+  "total_accessibility_issues": 0,
+  "screenshots": [
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190454_853.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190504_081.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190516_349.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190526_324.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190539_202.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190616_805.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190633_747.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190700_104.png",
+    "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190733_634.png"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "action_taken": "Scrolled down on find-bugs page and clicked on the Denim Coat product to enter the product page",
+      "action_result": "Successfully navigated to the Denim Coat product page at https://academybugs.com/store/denim-coat/. Found two typo bugs in color swatch tooltip titles: 'Orang' instead of 'Orange' and 'Yelow' instead of 'Yellow'.",
+      "memory": "Denim Coat product page loaded. Color options visible. Two typo bugs found in color swatch tooltips.",
+      "next_goal": "Choose the pink colour option"
+    },
+    {
+      "step_number": 2,
+      "action_taken": "Clicked the Pink colour swatch option on the Denim Coat product page",
+      "action_result": "Successfully selected Pink color. The page updated to show 'Pink' as the selected color and the pink swatch became highlighted.",
+      "memory": "Pink color selected on Denim Coat product page. Price shows $109.95.",
+      "next_goal": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 3,
+      "action_taken": "Clicked the '+' quantity button twice to increase quantity from 1 to 3",
+      "action_result": "A crash bug popup appeared: 'You found a crash bug, examine the page for 5 seconds.' The page became unresponsive. Bug #25 on AcademyBugs - the page freezes when increasing product quantity with pink or green color chosen.",
+      "memory": "Crash bug triggered when increasing quantity with Pink color selected. Page became unresponsive.",
+      "next_goal": "Verify that the page is displayed correctly"
+    },
+    {
+      "step_number": 4,
+      "action_taken": "Verified the page display with the crash bug popup visible and examined the page for any additional visual issues",
+      "action_result": "The crash bug popup from step 3 is still visible. The page shows Bug #25 details: severity High, Issue Type Crash, Frequency Every Time, affects All Browsers. The page is not displayed correctly due to the crash bug triggered in step 3.",
+      "memory": "Page verification complete. Crash bug confirmed as the primary display issue. No additional visual bugs found beyond what was already reported.",
+      "next_goal": "Finalize test case output"
+    }
+  ],
+  "bugs": [
+    {
+      "severity": 4,
+      "bug_description": "Color option 'Orange' is misspelled as 'Orang' in the tooltip/title attribute of the color swatch",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "The Orange color swatch tooltip should display 'Orange'",
+      "actual_outcome": "The Orange color swatch tooltip displays 'Orang' (missing the letter 'e')",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190454_853.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color option 'Yellow' is misspelled as 'Yelow' in the tooltip/title attribute of the color swatch",
+      "step_number_where_bug_occured": 1,
+      "expected_outcome": "The Yellow color swatch tooltip should display 'Yellow'",
+      "actual_outcome": "The Yellow color swatch tooltip displays 'Yelow' (missing one 'l')",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190454_853.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Increasing product quantity with Pink (or Green) color selected triggers a crash bug - the page becomes unresponsive",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Clicking the '+' button should increase the product quantity to 3 without any errors or page freezing",
+      "actual_outcome": "A crash bug popup appeared ('You found a crash bug, examine the page for 5 seconds.') and the page became unresponsive when attempting to increase the quantity with Pink color selected",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190516_349.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color option 'Orange' is misspelled as 'Orang' in the tooltip title attribute of the color swatch image",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color option should be labeled 'Orange'",
+      "actual_outcome": "Color option is labeled 'Orang' (missing letter 'e')",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190504_081.png"
+    },
+    {
+      "severity": 4,
+      "bug_description": "Color option 'Yellow' is misspelled as 'Yelow' in the tooltip title attribute of the color swatch image",
+      "step_number_where_bug_occured": 2,
+      "expected_outcome": "Color option should be labeled 'Yellow'",
+      "actual_outcome": "Color option is labeled 'Yelow' (missing letter 'l')",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190504_081.png"
+    },
+    {
+      "severity": 1,
+      "bug_description": "Increasing product quantity triggers a 'crash bug' - A popup overlay appears saying 'You found a crash bug, examine the page for 5 seconds.' when clicking the '+' button to increase quantity to 3",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Clicking the '+' quantity button should increase the product quantity from 1 to 3 without any errors or popups",
+      "actual_outcome": "A dark overlay popup appeared with text 'You found a crash bug, examine the page for 5 seconds.' - the page crashed when the quantity was increased",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190516_349.png"
+    }
+  ],
+  "visual_bugs": [],
+  "action_steps": [
+    {
+      "step_number": 1,
+      "action": [
+        "scroll"
+      ],
+      "model_evaluation": "Successfully opened the AcademyBugs find-bugs page. I can see product listings. Need to scroll down to find the 'Denim Coat' product.",
+      "next_goal": "Scroll down to find the Denim Coat product image and click on it.",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190454_853.png",
+      "timestamp": "20260313_190454_853",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190454_853_18c5c51b-9343-4732-a8bf-910dc93b9b8c.html"
+    },
+    {
+      "step_number": 2,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "Successfully scrolled down to find the Denim Coat product. It's visible in the screenshot. Verdict: Success",
+      "next_goal": "Click on the Denim Coat image to navigate to the product page",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190504_081.png",
+      "timestamp": "20260313_190504_081",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190504_081_543e8c85-95c2-4854-ac63-2ecdced1d899.html"
+    },
+    {
+      "step_number": 3,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The click on the Denim Coat image was executed but it seems the page hasn't navigated to the product page yet - still showing the find-bugs listing page. Verdict: Uncertain",
+      "next_goal": "Click on the Denim Coat image to navigate to the product detail page",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190516_349.png",
+      "timestamp": "20260313_190516_349",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190516_349_c592e702-dda6-4e59-882a-b9c36612ff6e.html"
+    },
+    {
+      "step_number": 4,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The previous click on the Denim Coat image did not navigate to the product page - still showing the listing page. Verdict: Failure",
+      "next_goal": "Click the Denim Coat product link or \"Select Options\" button to navigate to the product detail page",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190526_324.png",
+      "timestamp": "20260313_190526_324",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190526_324_64c7d3a8-5606-48e4-9de6-1a707843eb5e.html"
+    },
+    {
+      "step_number": 5,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "The previous clicks on the Denim Coat image failed to navigate to the product page. Still on the find-bugs listing page. Verdict: Failure",
+      "next_goal": "Click the \"Select Options\" button for the Denim Coat to navigate to the product detail page",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190539_202.png",
+      "timestamp": "20260313_190539_202",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190539_202_5c83870b-84d7-42a5-9301-9e39e2a1bace.html"
+    },
+    {
+      "step_number": 6,
+      "action": [
+        "report_bug_tool",
+        "report_bug_tool",
+        "click"
+      ],
+      "model_evaluation": "Successfully clicked \"Select Options\" for the Denim Coat and navigated to the product page at https://academybugs.com/store/denim-coat/. Verdict: Success",
+      "next_goal": "Report the typo bugs found and click the Pink colour option",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190616_805.png",
+      "timestamp": "20260313_190616_805",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190616_805_55520792-b07d-4947-b5f3-6984e15a205c.html"
+    },
+    {
+      "step_number": 7,
+      "action": [
+        "click",
+        "click"
+      ],
+      "model_evaluation": "Successfully clicked the Pink color option. The page now shows \"Pink\" as the selected color with the pink swatch highlighted. Verdict: Success",
+      "next_goal": "Click the \"+\" button twice to increase the quantity from 1 to 3",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190633_747.png",
+      "timestamp": "20260313_190633_747",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190633_747_54e5d0de-8f1c-4e23-bf01-3380b492660b.html"
+    },
+    {
+      "step_number": 8,
+      "action": [
+        "report_bug_tool"
+      ],
+      "model_evaluation": "The quantity increase buttons were clicked twice, but instead of increasing the quantity to 3, a \"crash bug\" popup appeared saying \"You found a crash bug, examine the page for 5 seconds.\" - this is a major bug triggered by the quantity increase action. Verdict: Bug found.",
+      "next_goal": "Report the crash bug triggered by quantity increase, then complete the test case with done action",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190700_104.png",
+      "timestamp": "20260313_190700_104",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190700_104_04496d10-2935-4f61-b286-d7e5d480bccd.html"
+    },
+    {
+      "step_number": 9,
+      "action": [
+        "done"
+      ],
+      "model_evaluation": "All 4 steps have been completed. The crash bug popup is still visible confirming the quantity increase crash bug. Verdict: Success - all steps done.",
+      "next_goal": "Call done to finalize the test case with all collected results.",
+      "screenshot_path": "results\\crash_claude_2_20260313_190437\\screenshots\\manual_20260313_190733_634.png",
+      "timestamp": "20260313_190733_634",
+      "page_html": "results\\crash_claude_2_20260313_190437\\html_snapshots\\html_20260313_190733_634_2134ac05-078c-47a8-8786-3ada19edb481.html"
+    }
+  ],
+  "accessibility_issues": [],
+  "original_task_steps": [
+    {
+      "step_number": 1,
+      "step_action": "Scroll down and click on the image of the 'Denim Coat' product to enter product page"
+    },
+    {
+      "step_number": 2,
+      "step_action": "Choose the pink colour option"
+    },
+    {
+      "step_number": 3,
+      "step_action": "Increase the product quantity to 3"
+    },
+    {
+      "step_number": 4,
+      "step_action": "Verify that the page is displayed correctly"
+    }
+  ],
+  "original_prompt_string": null
+}

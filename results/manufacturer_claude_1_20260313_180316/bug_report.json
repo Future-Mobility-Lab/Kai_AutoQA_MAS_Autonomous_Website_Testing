@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-13T18:08:39.252345",
+  "total_bugs": 1,
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 0,
+      "major": 1,
+      "moderate": 0,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Manufacturer link 'DNK' on the product page leads to a 404 error page. The URL https://academybugs.com/stored/extra/dnk/ returns a '404 Error - Oops! That page can't be found.' instead of showing the manufacturer's page.",
+      "severity": 2,
+      "expected_outcome": "Clicking the Manufacturer link 'DNK' should navigate to a valid manufacturer page displaying relevant information about the manufacturer.",
+      "actual_outcome": "The page displays a 404 error: 'Oops! That page can't be found.' at https://academybugs.com/stored/extra/dnk/",
+      "screenshot_path": null
+    }
+  ]
+}

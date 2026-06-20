@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-13T18:57:35.115563",
+  "total_bugs": 1,
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 0,
+      "major": 1,
+      "moderate": 0,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Manufacturer link on product page leads to a 404 Error page. Clicking the 'DNK' manufacturer link on the DNK Yellow Shoes product page navigates to https://academybugs.com/stored/extra/dnk/ which returns a 404 'Oops! That page can't be found.' error.",
+      "severity": 2,
+      "expected_outcome": "Clicking the Manufacturer link should navigate to a valid manufacturer page displaying DNK manufacturer information.",
+      "actual_outcome": "The page displays a 404 Error: 'Oops! That page can't be found.' at https://academybugs.com/stored/extra/dnk/",
+      "screenshot_path": null
+    }
+  ]
+}

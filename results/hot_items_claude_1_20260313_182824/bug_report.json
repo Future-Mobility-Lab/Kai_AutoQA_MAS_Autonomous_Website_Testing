@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-03-13T18:33:05.221011",
+  "total_bugs": 3,
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "critical": 0,
+      "major": 0,
+      "moderate": 1,
+      "minor": 1,
+      "cosmetic": 1
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Hot Item widget in the right sidebar displays the same product (Silver Heart Bracelet) that the user is currently viewing on the page. The Hot Item section should showcase a different product, not the one already being viewed.",
+      "severity": 3,
+      "expected_outcome": "The Hot Item widget should display a different product than the one currently being viewed, to encourage discovery of other products.",
+      "actual_outcome": "The Hot Item widget shows 'Silver Heart Bracelet' which is the same product currently being viewed on the page.",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Duplicate breadcrumb navigation displayed on the product page - the breadcrumb 'Home / Shop / Accessories / Bracelets' appears twice: once at the top of the content area (standard position) and again directly above the product title inside the product details section.",
+      "severity": 4,
+      "expected_outcome": "Breadcrumb navigation should appear only once on the page, in a single consistent location.",
+      "actual_outcome": "Two identical breadcrumb trails ('Home / Shop / Accessories / Bracelets') are displayed on the Silver Heart Bracelet product page - one at the top and one inside the product content area.",
+      "screenshot_path": null
+    },
+    {
+      "step_number_where_bug_occured": 3,
+      "bug_description": "Product description text displayed in blue/teal color instead of standard black text. The description paragraph under the 'Description' tab appears in a bright blue-teal color, which is inconsistent with normal body text styling.",
+      "severity": 5,
+      "expected_outcome": "The description text should be displayed in standard black or dark gray color for readability and visual consistency.",
+      "actual_outcome": "The description text under the Description tab is displayed in blue/teal color, creating an inconsistent appearance as if it were a hyperlink.",
+      "screenshot_path": null
+    }
+  ]
+}

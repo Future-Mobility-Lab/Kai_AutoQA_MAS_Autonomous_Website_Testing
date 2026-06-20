@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-03-13T18:38:33.515106",
+  "total_bugs": 1,
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 0,
+      "major": 0,
+      "moderate": 1,
+      "minor": 0,
+      "cosmetic": 0
+    }
+  },
+  "bugs": [
+    {
+      "step_number_where_bug_occured": 1,
+      "bug_description": "DNK Yellow Shoes product image is displayed upside down, showing the sole/bottom of the shoes instead of the proper orientation",
+      "severity": 3,
+      "expected_outcome": "The DNK Yellow Shoes product image should display the shoes in the correct upright orientation",
+      "actual_outcome": "The DNK Yellow Shoes product image shows the shoes upside down with the soles facing upward/outward",
+      "screenshot_path": null
+    }
+  ]
+}

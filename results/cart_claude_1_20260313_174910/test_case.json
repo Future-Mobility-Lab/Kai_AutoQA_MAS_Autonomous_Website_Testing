@@ -1,0 +1,132 @@
+{
+  "test_case_name": "cart_claude_1",
+  "timestamp": "20260313_174910",
+  "total_steps": 3,
+  "total_bugs": 2,
+  "total_visual_bugs": 0,
+  "total_action_steps": 5,
+  "total_accessibility_issues": 0,
+  "screenshots": [
+    "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_174933_741.png",
+    "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_174948_886.png",
+    "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175000_891.png",
+    "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175014_616.png",
+    "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175049_481.png"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "action_taken": "Navigated to AcademyBugs.com find-bugs page, dismissed cookie consent banner, and clicked 'ADD TO CART' for DNK Yellow Shoes ($45.00)",
+      "action_result": "Product DNK Yellow Shoes ($45.00) was successfully added to the cart. Success message 'SUCCESSFULLY ADDED TO YOUR SHOPPING CART' appeared on the product card.",
+      "memory": "DNK Yellow Shoes at $45.00 added to cart. View Cart link appeared after adding the product.",
+      "next_goal": "Click the View Cart link to navigate to the cart page"
+    },
+    {
+      "step_number": 2,
+      "action_taken": "Clicked the 'View Cart' link that appeared after adding the product to cart",
+      "action_result": "Successfully navigated to the shopping cart page at https://academybugs.com/my-cart/ showing the cart contents.",
+      "memory": "Cart page loaded showing DNK Yellow Shoes $45.00, Shipping $7.99, and Grand Total.",
+      "next_goal": "Verify the grand total equals the sum of all products in the cart"
+    },
+    {
+      "step_number": 3,
+      "action_taken": "Verified the Grand Total on the cart page against the sum of Cart Subtotal ($45.00) and Shipping ($7.99)",
+      "action_result": "Bug found: Grand Total displays $152.99 instead of the expected $52.99. The expected total should be Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99.",
+      "memory": "Grand Total is incorrectly calculated. Shows $152.99 instead of $52.99. Bug reported with severity 2.",
+      "next_goal": "Finalize test case output"
+    }
+  ],
+  "bugs": [
+    {
+      "severity": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. The cart contains only one product (DNK Yellow Shoes at $45.00) with shipping of $7.99, which should total $52.99, but the Grand Total displays $152.99 \u2014 an overcharge of $100.00.",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Grand Total should display $52.99 (Cart Subtotal $45.00 + Shipping $7.99 = $52.99)",
+      "actual_outcome": "Grand Total displays $152.99 instead of the correct $52.99, representing an incorrect overcharge of $100.00",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175000_891.png"
+    },
+    {
+      "severity": 2,
+      "bug_description": "Grand Total is incorrectly calculated on the cart page. The Grand Total shows $152.99 instead of the correct $52.99 (Cart Subtotal $45.00 + Shipping $7.99).",
+      "step_number_where_bug_occured": 3,
+      "expected_outcome": "Grand Total should equal Cart Subtotal ($45.00) + Shipping ($7.99) = $52.99",
+      "actual_outcome": "Grand Total displays $152.99, which is $100.00 more than the correct sum of $52.99",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175000_891.png"
+    }
+  ],
+  "visual_bugs": [],
+  "action_steps": [
+    {
+      "step_number": 1,
+      "action": [
+        "click",
+        "click"
+      ],
+      "model_evaluation": "The page has loaded successfully showing the AcademyBugs.com products page. Verdict: Success",
+      "next_goal": "Dismiss cookie banner and add DNK Yellow Shoes to cart",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_174933_741.png",
+      "timestamp": "20260313_174933_741",
+      "page_html": "results\\cart_claude_1_20260313_174910\\html_snapshots\\html_20260313_174933_741_e18086c9-6600-4f67-bca4-3906e1f97a37.html"
+    },
+    {
+      "step_number": 2,
+      "action": [
+        "click"
+      ],
+      "model_evaluation": "Successfully added DNK Yellow Shoes ($45.00) to the cart. The success message \"SUCCESSFULLY ADDED TO YOUR SHOPPING CART\" is visible on the product card. Verdict: Success",
+      "next_goal": "Click the 'View Cart' link that appeared after adding product to cart",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_174948_886.png",
+      "timestamp": "20260313_174948_886",
+      "page_html": "results\\cart_claude_1_20260313_174910\\html_snapshots\\html_20260313_174948_886_78954101-ef32-4444-b81b-53d6af52a61a.html"
+    },
+    {
+      "step_number": 3,
+      "action": [
+        "wait"
+      ],
+      "model_evaluation": "Clicked 'View Cart' and navigated to the cart page, but the page is still loading (spinner visible). Verdict: In progress.",
+      "next_goal": "Wait for the cart page to fully load, then verify the grand total.",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175000_891.png",
+      "timestamp": "20260313_175000_891",
+      "page_html": "results\\cart_claude_1_20260313_174910\\html_snapshots\\html_20260313_175000_891_abf6dc97-1114-4fdf-8232-7776fbe53071.html"
+    },
+    {
+      "step_number": 4,
+      "action": [
+        "report_bug_tool"
+      ],
+      "model_evaluation": "The cart page has fully loaded showing the cart totals. I can now verify the grand total. Verdict: Success",
+      "next_goal": "Report the grand total bug and finalize the test case output.",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175014_616.png",
+      "timestamp": "20260313_175014_616",
+      "page_html": "results\\cart_claude_1_20260313_174910\\html_snapshots\\html_20260313_175014_616_0f85292c-b2c4-4544-8bd2-177935b744c3.html"
+    },
+    {
+      "step_number": 5,
+      "action": [
+        "done"
+      ],
+      "model_evaluation": "All 3 steps completed successfully. Bug was found and reported: Grand Total shows $152.99 instead of $52.99. Verdict: Success",
+      "next_goal": "Finalize and output the TestCase result.",
+      "screenshot_path": "results\\cart_claude_1_20260313_174910\\screenshots\\manual_20260313_175049_481.png",
+      "timestamp": "20260313_175049_481",
+      "page_html": "results\\cart_claude_1_20260313_174910\\html_snapshots\\html_20260313_175049_481_5a999ad6-6dc3-4264-944d-ca71911b6955.html"
+    }
+  ],
+  "accessibility_issues": [],
+  "original_task_steps": [
+    {
+      "step_number": 1,
+      "step_action": "Add any one product to the cart"
+    },
+    {
+      "step_number": 2,
+      "step_action": "Click the 'View cart' link on top of the page, or click 'Continue to Shipping' in the checkout details page"
+    },
+    {
+      "step_number": 3,
+      "step_action": "Verify the grand total is equal to the sum of all products in cart"
+    }
+  ],
+  "original_prompt_string": null
+}
