@@ -1,5 +1,7 @@
 # AutoQA-MAS: Autonomous Website End-to-End Testing with LLM-Based Multi-Agent Systems
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20775694.svg)](https://doi.org/10.5281/zenodo.20775694)
+
 Source code, agent prompts, evaluation tool, and raw results data for the ECML-PKDD 2026 paper:
 
 > **AutoQA-MAS: An LLM-Based Multi-Agent System for Autonomous Website End-to-End Testing**  
@@ -174,6 +176,16 @@ The tool lets evaluators load a `report.json`, validate reported bugs (true/fals
 | 3 | Moderate | Non-critical functionality affected |
 | 4 | Minor | Small usability issue |
 | 5 | Cosmetic | Visual imperfection only |
+
+---
+
+## Data Availability
+
+Full experimental artifacts (368 screenshots and 243 HTML snapshots from all 57 test runs) are deposited on Zenodo:
+
+> Mihaita, A.-S. & Sor, K. (2026). *AutoQA-MAS: Full Experimental Results Dataset — Screenshots and HTML Snapshots*. Zenodo. https://doi.org/10.5281/zenodo.20775694
+
+The JSON results included in this repository (`results/*/report.json`, `bug_report.json`, `test_case.json`) contain all structured data used to compute the metrics reported in the paper.
 
 ---
 
